@@ -1,0 +1,19 @@
+{
+  "name": "bayar-patungan-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Split Bill: Bayar Patungan untuk Android, dibangun dengan Capacitor dari index.html di root repo.",
+  "scripts": {
+    "siapkan-web": "rm -rf www && mkdir -p www && cp ../index.html www/ && cp -r ../icons www/"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0"
+  }
+}

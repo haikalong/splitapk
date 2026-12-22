@@ -1,0 +1,9 @@
+{
+  "appId": "com.haikalong.bayarpatungan",
+  "appName": "Split Bill",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#00796B",
+    "allowMixedContent": false
+  }
+}
