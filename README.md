@@ -2,7 +2,11 @@
 
 Aplikasi Android untuk mencatat patungan makan atau jalan bareng: utang per pasangan (dua arah saling dikurangi), catat bagi rata atau per menu, pelunasan, riwayat, dan Split cepat dengan hasil berupa gambar.
 
-**Versi 2:** data grup tersimpan di Firebase (Cloud Firestore, wilayah Jakarta) dengan login anonim. Pengguna membuat grup atau bergabung dengan kode undangan, lalu semua anggota melihat data yang sama secara langsung. Tidak ada iklan atau analitik. Aturan keamanan database ada di `firestore.rules`.
+**V.0.2:** Split cepat bisa dipakai tanpa akun dan hanya tersimpan di HP. Grup patungan wajib masuk dengan Google (Firebase Authentication); daftar grup ikut akun, jadi tidak hilang saat ganti HP. Di aplikasi Android, login memakai plugin `@capgo/capacitor-social-login` (Credential Manager) lalu tokennya diteruskan ke Firebase; di website memakai popup Google. Data grup tersimpan di Cloud Firestore (wilayah Jakarta). Aturan keamanan database ada di `firestore.rules`. Pengguna versi sebelumnya (ID anonim) otomatis tersambung ke akun Google saat pertama kali masuk, sehingga keanggotaan grupnya tetap.
+
+Pengaturan yang dibutuhkan di Firebase: provider Google aktif, domain `haikalong.github.io` diizinkan, aplikasi Android `com.haikalong.bayarpatungan` terdaftar dengan SHA-1 kunci upload (dan kunci penandatanganan Play setelah upload pertama), serta Web client ID diisi di `js/akun.js` (`GOOGLE_WEB_CLIENT_ID`).
+
+Rilis bertag dibuat lewat Actions → Bangun aplikasi Android → Run workflow → isi `rilis` (misalnya `V.0.2`).
 
 **Versi 1** (semua data hanya di HP pengguna) diarsipkan di branch `versi-1`.
 
@@ -15,6 +19,7 @@ Aplikasi Android untuk mencatat patungan makan atau jalan bareng: utang per pasa
 
 Karena komponen dimuat dengan `fetch`, aplikasi harus dibuka lewat server (GitHub Pages, aplikasi Android, atau `npx serve` di laptop), tidak bisa dengan klik ganda `index.html`.
 - `vendor/firebase.mjs`: Firebase JS SDK (app, auth, firestore) yang sudah dibundel, supaya aplikasi tidak bergantung pada CDN.
+- `hapus-akun.html`: petunjuk hapus akun (dibutuhkan Google Play).
 - `firestore.rules`: aturan keamanan database (ditempel manual di Firebase console → Firestore → Rules).
 - `android-app/`: pengaturan Capacitor yang membungkus `index.html` menjadi aplikasi Android (`com.haikalong.bayarpatungan`).
 - `.github/workflows/build.yml`: membangun aplikasi otomatis setiap ada perubahan. Hasilnya di halaman Releases:

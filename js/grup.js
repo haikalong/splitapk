@@ -8,6 +8,7 @@ function tampilGrup(mode){
   const kelola = mode==="kelola" || (mode!=="awal" && !!GID);
   $("g-awal").style.display = kelola ? "none" : "flex";
   $("g-kelola").style.display = kelola ? "block" : "none";
+  tampilAkun();
   $("g-daftar").innerHTML = g.daftar.length ? `<h2 class="judul-daftar">Grup saya</h2>` + g.daftar.map(x=>`
     <div class="gitem ${x.gid===GID?"on":""}">
       <div class="gn">${esc(x.nama)}<small>${esc(x.kode||"")}${x.saya?` · sebagai ${esc(x.saya)}`:""}</small></div>
@@ -36,14 +37,14 @@ async function buatGrup(){
   const nama = $("g-namabaru").value.trim(), saya = $("g-saya").value.trim();
   if(!nama || !saya) return status("g-status","err","Isi nama grup dan nama Anda.");
   if(saya.includes(",")) return status("g-status","err","Nama tidak boleh memakai koma.");
-  if(!uid) return status("g-status","err","Belum terhubung ke server. Periksa internet.");
+  if(!uid) return status("g-status","err","Masuk dengan Google dulu.");
   const btn = $("g-buat"); btn.disabled = true; status("g-status","wait","Membuat grup…");
   try{
     let kode = null;
     for(let i=0;i<5 && !kode;i++){ const k = kodeAcak(); const c = await FB.getDoc(FB.doc(db,"kode",k)); if(!c.exists()) kode = k; }
     if(!kode) throw new Error("Gagal membuat kode, coba lagi.");
     const ref = FB.doc(FB.collection(db, "grup"));
-    await FB.setDoc(ref, {nama, kode, pembuat:uid, uids:[uid], anggota:[saya], dibuat:FB.serverTimestamp(), diubah:FB.serverTimestamp()});
+    await FB.setDoc(ref, {nama, kode, pembuat:uid, uids:[uid], anggota:[saya], saya:{[uid]:saya}, dibuat:FB.serverTimestamp(), diubah:FB.serverTimestamp()});
     await FB.setDoc(FB.doc(db,"kode",kode), {gid:ref.id});
     const g = bacaGrupLokal(); g.daftar.push({gid:ref.id, nama, kode, saya}); g.aktif = ref.id; simpanGrupLokal(g);
     $("g-namabaru").value = ""; $("g-saya").value = ""; status("g-status","");
@@ -55,7 +56,7 @@ async function buatGrup(){
 async function gabungGrup(){
   const kode = rapikanKode($("g-kodegabung").value);
   if(!kode) return status("g-status","err","Kode terdiri dari 8 huruf/angka, contoh KOPI-7Q4M.");
-  if(!uid) return status("g-status","err","Belum terhubung ke server. Periksa internet.");
+  if(!uid) return status("g-status","err","Masuk dengan Google dulu.");
   const btn = $("g-gabung"); btn.disabled = true; status("g-status","wait","Mencari grup…");
   try{
     const c = await FB.getDoc(FB.doc(db,"kode",kode));
@@ -63,7 +64,7 @@ async function gabungGrup(){
     const gid = c.data().gid, ref = FB.doc(db,"grup",gid);
     await FB.updateDoc(ref, {uids:FB.arrayUnion(uid)});
     const snap = await FB.getDoc(ref), data = snap.data();
-    const g = bacaGrupLokal(); if(!g.daftar.some(x=>x.gid===gid)) g.daftar.push({gid, nama:data.nama, kode:data.kode}); g.aktif = gid; simpanGrupLokal(g);
+    const g = bacaGrupLokal(); if(!g.daftar.some(x=>x.gid===gid)) g.daftar.push({gid, nama:data.nama, kode:data.kode, saya:(data.saya||{})[uid]}); g.aktif = gid; simpanGrupLokal(g);
     $("g-kodegabung").value = ""; status("g-status","");
     $("layar-grup").style.display = "none"; BEBAS = false; langganan(gid); buka("ringkasan");
     toast(`Bergabung ke "${data.nama}" ✓`);
@@ -74,7 +75,10 @@ async function keluarGrup(){
   if(!G || !GID) return;
   if(!confirm(`Keluar dari grup "${G.nama}"?\n\nData grup tetap ada untuk anggota lain. Anda bisa bergabung lagi dengan kode ${G.kode}.`)) return;
   const gid = GID;
-  try{ await FB.updateDoc(FB.doc(db,"grup",gid), {uids:FB.arrayRemove(uid)}); }catch(e){ return toast("Gagal keluar: "+(e.message||e), true); }
+  const ubah = {uids:FB.arrayRemove(uid), ["saya."+uid]:FB.deleteField()};
+  const lain = (G.uids||[]).filter(u=>u!==uid);
+  if(G.pembuat===uid && lain.length) ubah.pembuat = lain[0];   // hak hapus grup pindah ke anggota lain
+  try{ await FB.updateDoc(FB.doc(db,"grup",gid), ubah); }catch(e){ return toast("Gagal keluar: "+(e.message||e), true); }
   keluarLokal(gid); toast("Anda sudah keluar dari grup.");
 }
 async function hapusGrup(){
@@ -83,15 +87,19 @@ async function hapusGrup(){
   if(!confirm("Yakin? Penghapusan ini permanen dan tidak bisa dibatalkan.")) return;
   const gid = GID, kode = G.kode; status("g-status","wait","Menghapus grup…");
   try{
-    for(const k of ["transaksi","transfer","log"]){
-      const snap = await FB.getDocs(FB.collection(db,"grup",gid,k));
-      for(let i=0;i<snap.docs.length;i+=400){ const b = FB.writeBatch(db); snap.docs.slice(i,i+400).forEach(d=>b.delete(d.ref)); await b.commit(); }
-    }
-    if(kode) await FB.deleteDoc(FB.doc(db,"kode",kode));
-    lepasSemua();
-    await FB.deleteDoc(FB.doc(db,"grup",gid));
+    await hapusIsiGrup(gid, kode);
     status("g-status",""); keluarLokal(gid); toast("Grup dan semua datanya sudah dihapus.");
   }catch(e){ status("g-status","err","Gagal menghapus grup: "+(e.message||e)); }
+}
+// Hapus seluruh isi grup, kode undangan, lalu dokumen grupnya (hanya pembuat grup)
+async function hapusIsiGrup(gid, kode){
+  for(const k of ["transaksi","transfer","log"]){
+    const snap = await FB.getDocs(FB.collection(db,"grup",gid,k));
+    for(let i=0;i<snap.docs.length;i+=400){ const b = FB.writeBatch(db); snap.docs.slice(i,i+400).forEach(d=>b.delete(d.ref)); await b.commit(); }
+  }
+  if(kode) await FB.deleteDoc(FB.doc(db,"kode",kode));
+  if(GID===gid) lepasSemua();
+  await FB.deleteDoc(FB.doc(db,"grup",gid));
 }
 async function bagikanKode(){
   if(!G) return;
@@ -109,6 +117,7 @@ function tanyaSaya(){
 }
 function pilihSaya(n){
   const g = bacaGrupLokal(), it = g.daftar.find(x=>x.gid===GID); if(it){ it.saya = n; simpanGrupLokal(g); }
+  if(GID && uid) FB.updateDoc(FB.doc(db,"grup",GID), {["saya."+uid]:n}).catch(()=>{});
   bawaanGid = null; $("layar-saya").style.display = "none"; render(); toast(`Halo, ${n} 👋`);
 }
 async function sayaBaru(){

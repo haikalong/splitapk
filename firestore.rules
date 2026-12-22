@@ -2,6 +2,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
     function masuk() { return request.auth != null; }
+    // Akun Google (termasuk akun anonim lama yang sudah disambungkan ke Google)
+    function google() { return masuk() && ('google.com' in request.auth.token.firebase.identities); }
     function anggota(gid) {
       return masuk() && request.auth.uid in get(/databases/$(db)/documents/grup/$(gid)).data.uids;
     }
@@ -12,18 +14,22 @@ service cloud.firestore {
       allow delete: if masuk() && anggota(resource.data.gid);
     }
     match /grup/{gid} {
-      allow get: if masuk() && request.auth.uid in resource.data.uids;
-      allow create: if masuk()
+      allow get, list: if masuk() && request.auth.uid in resource.data.uids;
+      allow create: if google()
         && request.resource.data.uids == [request.auth.uid]
         && request.resource.data.pembuat == request.auth.uid;
       allow update: if masuk() && (
+        // anggota mengubah grup, keluar (hanya menghapus dirinya), atau pembuat menyerahkan hak hapus
         (request.auth.uid in resource.data.uids
-          && request.resource.data.pembuat == resource.data.pembuat
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nama','anggota','uids','diubah'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nama','anggota','uids','diubah','saya','pembuat'])
           && (request.resource.data.uids == resource.data.uids
-              || request.resource.data.uids == resource.data.uids.removeAll([request.auth.uid])))
+              || request.resource.data.uids == resource.data.uids.removeAll([request.auth.uid]))
+          && (request.resource.data.get('pembuat', null) == resource.data.get('pembuat', null)
+              || (resource.data.pembuat == request.auth.uid
+                  && request.resource.data.pembuat in request.resource.data.uids)))
         ||
-        (!(request.auth.uid in resource.data.uids)
+        // akun Google bergabung lewat kode (hanya menambahkan dirinya)
+        (google() && !(request.auth.uid in resource.data.uids)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uids'])
           && request.resource.data.uids == resource.data.uids.concat([request.auth.uid]))
       );

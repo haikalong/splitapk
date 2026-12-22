@@ -7,15 +7,13 @@ async function muat(){
     const app = FB.initializeApp(FIREBASE);
     try{ db = FB.initializeFirestore(app, {localCache: FB.persistentLocalCache({tabManager: FB.persistentMultipleTabManager()})}); }
     catch(e){ db = FB.initializeFirestore(app, {}); }
-    const auth = FB.getAuth(app);
-    FB.onAuthStateChanged(auth, u=>{
-      if(u){ if(uid!==u.uid){ uid = u.uid; bukaAktif(); } }
-      else FB.signInAnonymously(auth).catch(e=>{ $("sub").textContent = "Tidak terhubung"; status("g-status","err","Butuh koneksi internet untuk membuat atau membuka grup. Split cepat tetap bisa dipakai."); if(!BEBAS && !GID) tampilGrup(); });
-    });
+    AUTH = FB.getAuth(app);
+    FB.onAuthStateChanged(AUTH, u=>{ gantiAkun(u); });
   }catch(e){ $("sub").textContent = "Gagal memuat"; toast("Gagal memuat: "+(e.message||e), true); }
 }
 function bukaAktif(){
   const g = bacaGrupLokal();
+  if(!uid){ G = null; GID = null; D = KOSONG(); render(); $("grup-nama").textContent = "Pilih grup"; $("sub").textContent = BEBAS ? "Split cepat · tanpa grup" : "Belum masuk akun"; if(!BEBAS) tampilGrup(); return; }
   if(g.aktif && g.daftar.some(x=>x.gid===g.aktif)) langganan(g.aktif);
   else { G = null; GID = null; D = KOSONG(); render(); if(!BEBAS) tampilGrup(); else $("sub").textContent = "Split cepat · tanpa grup"; }
 }
@@ -35,8 +33,8 @@ function langganan(gid){
     if(!snap.exists()){ keluarLokal(gid); toast("Grup ini sudah dihapus.", true); return; }
     G = snap.data();
     if(!(G.uids||[]).includes(uid)){ keluarLokal(gid); return; }
-    const g = bacaGrupLokal(), it = g.daftar.find(x=>x.gid===gid);
-    if(it && (it.nama!==G.nama || it.kode!==G.kode)){ it.nama = G.nama; it.kode = G.kode; simpanGrupLokal(g); }
+    const g = bacaGrupLokal(), it = g.daftar.find(x=>x.gid===gid), sayaServer = (G.saya||{})[uid];
+    if(it && (it.nama!==G.nama || it.kode!==G.kode || (sayaServer && it.saya!==sayaServer))){ it.nama = G.nama; it.kode = G.kode; if(sayaServer) it.saya = sayaServer; simpanGrupLokal(g); }
     olah();
     if(!grupSaya().saya) tanyaSaya();
   }, gagal));
@@ -63,6 +61,6 @@ function olah(){
   });
   [...mentah.transfer].sort(urut).forEach((t,i)=>D.transfer.push({baris:i+1, doc:t.doc, tanggal:t.tanggal, dari:t.dari, ke:t.ke, jumlah:Number(t.jumlah)||0, catatan:t.catatan||"", oleh:t.oleh}));
   $("grup-nama").textContent = G.nama || "Grup";
-  $("sub").textContent = `${(G.uids||[]).length} perangkat · ${mentah.tunda ? "menyimpan…" : (mentah.cache && !navigator.onLine ? "offline, tersimpan di HP" : "tersinkron")}`;
+  $("sub").textContent = `${(G.uids||[]).length} anggota pakai aplikasi · ${mentah.tunda ? "menyimpan…" : (mentah.cache && !navigator.onLine ? "offline, tersimpan di HP" : "tersinkron")}`;
   render();
 }

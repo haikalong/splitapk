@@ -259,6 +259,16 @@ summary{cursor:pointer}
 .catatan-hasil{text-align:center;margin:-8px 0 12px}
 .galat-muat{margin:14px}
 
+/* ===== Akun Google ===== */
+.masuk-kartu p{line-height:1.5}
+.btn-google{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1F1F1F;border:1.5px solid #DADCE0}
+.btn-google svg{flex:none}
+.akun-bar{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;margin-top:6px;box-shadow:0 4px 18px rgba(0,77,64,.06)}
+.akun-inisial{flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal-l);color:var(--teal);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.akun-info{flex:1;min-width:0}
+.akun-info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.akun-info small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 /* ===== Utilitas jarak (ditaruh paling akhir supaya menang) ===== */
 .rapat{margin:0}
 .mt-4{margin-top:4px} .mt-6{margin-top:6px} .mt-8{margin-top:8px} .mt-10{margin-top:10px} .mt-12{margin-top:12px}
