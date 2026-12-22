@@ -1,0 +1,49 @@
+<div class="layar" id="layar-grup">
+  <div class="lbox">
+    <div id="g-awal" class="awal">
+      <div class="awal-ilus"><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="120" cy="104" r="84" fill="#DCEFE6"/>
+  <path d="M30 168c18-8 34-6 50 0" stroke="#B9DCCB" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g transform="rotate(-6 120 100)">
+    <path d="M88 38h64v112l-8-6-8 6-8-6-8 6-8-6-8 6-8-6-8 6z" fill="#fff" stroke="#CFE5DA" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="99" y="54" width="42" height="6" rx="3" fill="#00796B"/>
+    <rect x="99" y="70" width="30" height="5" rx="2.5" fill="#CFE5DA"/><rect x="133" y="70" width="8" height="5" rx="2.5" fill="#CFE5DA"/>
+    <rect x="99" y="82" width="24" height="5" rx="2.5" fill="#CFE5DA"/><rect x="133" y="82" width="8" height="5" rx="2.5" fill="#CFE5DA"/>
+    <rect x="99" y="94" width="34" height="5" rx="2.5" fill="#CFE5DA"/><rect x="133" y="94" width="8" height="5" rx="2.5" fill="#CFE5DA"/>
+    <path d="M99 110h42" stroke="#CFE5DA" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="99" y="118" width="20" height="7" rx="3.5" fill="#004D40"/><rect x="125" y="118" width="16" height="7" rx="3.5" fill="#004D40"/>
+  </g>
+  <path d="M152 70c18 2 28 10 34 22" stroke="#7FBFA6" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+  <path d="M86 122c-16 4-26 14-30 26" stroke="#7FBFA6" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+  <path d="M150 136c14 6 22 14 26 24" stroke="#7FBFA6" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+  <g><circle cx="194" cy="104" r="17" fill="#fff"/><circle cx="194" cy="99" r="6" fill="#26A69A"/><path d="M183 115c2-6 6-8 11-8s9 2 11 8" fill="#26A69A"/></g>
+  <g><circle cx="50" cy="156" r="17" fill="#fff"/><circle cx="50" cy="151" r="6" fill="#00796B"/><path d="M39 167c2-6 6-8 11-8s9 2 11 8" fill="#00796B"/></g>
+  <g><circle cx="182" cy="168" r="17" fill="#fff"/><circle cx="182" cy="163" r="6" fill="#4DB6AC"/><path d="M171 179c2-6 6-8 11-8s9 2 11 8" fill="#4DB6AC"/></g>
+  <g><circle cx="64" cy="58" r="13" fill="#F7C948"/><circle cx="64" cy="58" r="8.5" fill="none" stroke="#E0A800" stroke-width="2"/></g>
+  <circle cx="200" cy="44" r="4" fill="#9ED3BD"/><circle cx="40" cy="100" r="3" fill="#9ED3BD"/>
+</svg></div>
+      <div class="awal-judul">Split Bill</div>
+      <div class="awal-sub">Bagi tagihan bareng teman,<br>adil dan tanpa ribet.</div>
+      <button class="pil pil-utama" onclick="lihatKelola()"><span class="pil-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.4 0 4.1 1.6 4.5 4.5"/></svg></span><span><b>Grup patungan</b><small>Catat utang bersama teman, terlihat di HP semua anggota.</small></span><span class="pil-ar">›</span></button>
+      <button class="pil" onclick="mulaiCepat()"><span class="pil-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Split cepat</b><small>Hitung satu tagihan sekarang. Tanpa grup, tanpa internet.</small></span><span class="pil-ar">›</span></button>
+      <div class="awal-kaki">Tanpa daftar akun · <a href="https://haikalong.github.io/splitapk/privacy.html" target="_blank">Kebijakan privasi</a></div>
+    </div>
+    <div id="g-kelola" class="sembunyi">
+      <div class="khead"><button class="kembali" onclick="kembaliGrup()" aria-label="Kembali">←</button><div class="ktitle">Grup patungan</div></div>
+      <div class="status" id="g-status"></div>
+      <div id="g-daftar"></div>
+      <section class="gsec">
+        <h2>Buat grup baru</h2>
+        <label>Nama grup</label><input id="g-namabaru" maxlength="40" placeholder="Contoh: Geng Kantor">
+        <label>Nama Anda di grup</label><input id="g-saya" maxlength="30" placeholder="Contoh: Ikal">
+        <button class="btn btn-teal submit" id="g-buat" onclick="buatGrup()">Buat grup</button>
+      </section>
+      <section class="gsec">
+        <h2>Gabung grup</h2>
+        <label>Kode undangan dari teman</label><input id="g-kodegabung" maxlength="12" placeholder="Contoh: KOPI-7Q4M" class="input-kode">
+        <button class="btn btn-ghost submit" id="g-gabung" onclick="gabungGrup()">Gabung</button>
+      </section>
+      <p class="small tengah">Data grup hanya bisa dilihat anggota yang punya kode.</p>
+    </div>
+  </div>
+</div>
