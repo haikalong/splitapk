@@ -154,6 +154,30 @@
   .ljudul{font-size:24px;font-weight:800}
   .lhead .small{color:rgba(255,255,255,.9)}
   .gsec{margin-top:14px}
+  #layar-grup{background:#EEF6F2}
+  #layar-grup::before{content:"";position:fixed;left:-110px;top:-110px;width:280px;height:280px;border-radius:50%;background:#DDEFE6;z-index:-1}
+  #layar-grup::after{content:"";position:fixed;right:-120px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:#DDEFE6;z-index:-1}
+  #layar-grup .lbox{position:relative;z-index:1}
+  .awal{min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:10px 4px}
+  .awal-ilus{width:230px;max-width:72%;margin:0 auto 6px}
+  .awal-judul{font-size:30px;font-weight:800;color:var(--teal-d);letter-spacing:-.3px}
+  .awal-sub{color:#4B6B60;font-size:15px;line-height:1.5;margin:6px 0 26px}
+  .pil{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:0;border-radius:18px;padding:16px;margin-bottom:12px;cursor:pointer;box-shadow:0 4px 18px rgba(0,77,64,.07);font:inherit;color:var(--ink)}
+  .pil b{display:block;font-size:16px}
+  .pil small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+  .pil-ic{flex:0 0 46px;height:46px;border-radius:14px;background:var(--teal-l);color:var(--teal);display:flex;align-items:center;justify-content:center}
+  .pil-ar{margin-left:auto;color:#9BB5AC;font-size:24px;line-height:1}
+  .pil-utama{background:var(--teal);color:#fff}
+  .pil-utama small{color:rgba(255,255,255,.85)}
+  .pil-utama .pil-ic{background:rgba(255,255,255,.18);color:#fff}
+  .pil-utama .pil-ar{color:rgba(255,255,255,.8)}
+  .awal-kaki{font-size:12px;color:#6B8A80;margin-top:10px}
+  .awal-kaki a{color:#6B8A80}
+  .khead{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
+  .kembali{width:40px;height:40px;border-radius:12px;border:0;background:#fff;color:var(--teal-d);font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,77,64,.08)}
+  .ktitle{font-size:20px;font-weight:800;color:var(--teal-d)}
+  #g-kelola .gsec{box-shadow:0 4px 18px rgba(0,77,64,.06);border-radius:18px}
+  #g-kelola h2{font-size:16px}
   .gitem{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:12px;margin-top:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);border:2px solid transparent}
   .gitem.on{border-color:var(--teal)}
   .gitem .gn{flex:1;font-weight:700}
@@ -170,12 +194,54 @@
   .small{font-size:12px;color:var(--muted)}
   .addm{display:flex;gap:8px;margin-top:8px}
   .addm input{flex:1}
+
+  /* ===== Tema minimalis ===== */
+  html,body{background:#EEF6F2}
+  header{background:none;color:var(--teal-d);padding:22px 20px 14px;max-width:720px;margin:0 auto}
+  header .h-kecil{font-size:13px;font-weight:700;color:#6B8A80;letter-spacing:.3px}
+  .grupbtn{background:none;color:var(--teal-d);padding:0;margin-top:2px;font-size:24px;font-weight:800;display:inline-flex;align-items:center;gap:4px;border-radius:0}
+  .grupbtn svg{flex:none;opacity:.7}
+  header p{color:#6B8A80;opacity:1;font-size:13px;margin-top:2px}
+  main{margin-top:0;padding-bottom:120px}
+  .hero{background:var(--teal);color:#fff;border-radius:22px;padding:20px 18px 16px;box-shadow:0 8px 24px rgba(0,77,64,.18)}
+  .hero-l{font-size:13px;opacity:.85;font-weight:600}
+  .hero-v{font-size:32px;font-weight:800;margin-top:2px;letter-spacing:-.5px}
+  .hero-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .hero-g div{background:rgba(255,255,255,.13);border-radius:14px;padding:10px}
+  .hero-g b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-g span{display:block;font-size:11px;opacity:.85;margin-top:2px}
+  section{border-radius:20px;box-shadow:0 4px 18px rgba(0,77,64,.06);padding:18px}
+  section h2{font-size:16px;color:var(--teal-d)}
+  section h2 .dot{display:none}
+  .debt{background:#FFF6F5;border-radius:14px}
+  .empty{background:#EAF6EF;border-radius:14px}
+  .bar{height:20px;border-radius:999px;padding:0 10px}
+  .person{border-bottom:1px solid #EEF2F0}
+  .btn{border-radius:12px}
+  input,select,textarea{border-radius:12px;border-color:#E3EBE7}
+  .chip{border-color:#E3EBE7}
+  .seg{background:#EAF3EF;border-radius:14px}
+  .kodebox{background:#EAF6EF;border-radius:16px}
+  .kode{color:var(--teal)}
+  .note,.preview{background:#EEF4FB}
+  .sbox,.item{border-color:#E3EBE7;border-radius:16px}
+  nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:#fff;border:1px solid #DDE9E3;border-radius:22px;padding:6px;box-shadow:0 6px 22px rgba(0,77,64,.14);max-width:560px;margin:0 auto}
+  nav button{color:#8AA39A;font-size:10.5px;font-weight:600;padding:8px 2px;border-radius:16px}
+  nav button .ic{font-size:0;height:22px}
+  nav button.on{background:var(--teal-l);color:var(--teal)}
+  .toast{bottom:100px}
+  .ikut-h{display:flex;justify-content:space-between;align-items:flex-end}
+  .ikut-h .link{text-decoration:none;font-size:13px;padding:0 0 6px}
+  .chips.pilihan .chip{background:#fff;border:1.5px dashed #B9CEC5;color:#6B8A80}
+  .chips.pilihan .chip::before{content:"+ ";font-weight:800}
+  .chips.pilihan .chip.on{background:var(--teal);border:1.5px solid var(--teal);color:#fff}
+  .chips.pilihan .chip.on::before{content:"✓ "}
 </style>
 </head>
 <body>
 <header>
-  <h1>Split Bill</h1>
-  <button class="grupbtn" id="grup-btn" onclick="bukaGrup()">👥 <span id="grup-nama">Pilih grup</span> ▾</button>
+  <div class="h-kecil">Split Bill</div>
+  <button class="grupbtn" id="grup-btn" onclick="bukaGrup()"><span id="grup-nama">Pilih grup</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <p id="sub">Menghubungkan…</p>
 </header>
 
@@ -184,16 +250,19 @@
   <!-- RINGKASAN -->
   <div class="page on" id="p-ringkasan">
     <section id="sambutan" style="display:none;margin:0 0 14px;border:2px solid var(--teal)">
-      <h2>👋 Selamat datang</h2>
+      <h2>Selamat datang</h2>
       <p style="margin:0 0 6px;font-size:14px">Catat patungan makan atau jalan bareng teman, dan lihat siapa harus transfer ke siapa.</p>
       <p style="margin:0 0 10px;font-size:14px"><b>Langkah berikutnya:</b> ajak teman bergabung dengan kode grup di bawah, lalu tambahkan nama mereka di bagian <b>Anggota</b>.</p>
-      <button class="btn btn-teal" style="width:100%" onclick="bagikanKode()">📨 Bagikan kode grup</button>
+      <button class="btn btn-teal" style="width:100%" onclick="bagikanKode()">Bagikan kode grup</button>
     </section>
-    <div class="kpis">
-      <div class="kpi k1"><div class="l">Utang belum beres</div><div class="v" id="k1">-</div></div>
-      <div class="kpi k2"><div class="l">Pasangan berutang</div><div class="v" id="k2">-</div></div>
-      <div class="kpi k3"><div class="l">Pengeluaran tercatat</div><div class="v" id="k3">-</div></div>
-      <div class="kpi k4"><div class="l">Total belanja</div><div class="v" id="k4">-</div></div>
+    <div class="hero">
+      <div class="hero-l">Utang belum beres</div>
+      <div class="hero-v" id="k1">-</div>
+      <div class="hero-g">
+        <div><b id="k2">-</b><span>Pasangan berutang</span></div>
+        <div><b id="k3">-</b><span>Pengeluaran</span></div>
+        <div><b id="k4">-</b><span>Total belanja</span></div>
+      </div>
     </div>
 
     <section>
@@ -219,11 +288,11 @@
       <h2><span class="dot" style="background:var(--purple)"></span>Grup</h2>
       <div class="kodebox"><div class="small">Kode undangan grup <b id="g-nama2"></b></div><div class="kode" id="g-kode">-</div></div>
       <div class="row2" style="margin-top:10px">
-        <button class="btn btn-teal" onclick="bagikanKode()">📨 Bagikan kode</button>
-        <button class="btn btn-ghost" onclick="bukaGrup()">👥 Kelola grup</button>
+        <button class="btn btn-teal" onclick="bagikanKode()">Bagikan kode</button>
+        <button class="btn btn-ghost" onclick="bukaGrup()">Kelola grup</button>
       </div>
       <p class="small" style="margin:10px 0 0">Data grup tersimpan di server dan terlihat sama di HP semua anggota. Simpan kode ini: kalau aplikasi dihapus, Anda bisa masuk lagi dengan kode yang sama.</p>
-      <button class="link" style="display:block;margin:8px auto 0" onclick="cadangkan()">💾 Unduh salinan data grup</button>
+      <button class="link" style="display:block;margin:8px auto 0" onclick="cadangkan()">Unduh salinan data grup</button>
       <p class="small" style="text-align:center;margin:8px 0 0"><a href="https://haikalong.github.io/splitapk/privacy.html" target="_blank" style="color:var(--muted)">Kebijakan privasi</a> · versi <span id="versi">2.0</span></p>
     </section>
   </div>
@@ -242,8 +311,9 @@
       <div class="seg"><button id="seg-rata" class="on" onclick="setCara('Rata')">Bagi rata</button><button id="seg-menu" onclick="setCara('Per menu')">Per menu</button></div>
 
       <div id="box-rata">
-        <label>Siapa saja yang ikut?</label>
-        <div class="chips" id="m-peserta"></div>
+        <div class="ikut-h"><label>Siapa saja yang ikut?</label><button type="button" class="link" onclick="pilihSemuaPeserta()">Pilih semua</button></div>
+        <div class="chips pilihan" id="m-peserta"></div>
+        <div class="small" id="m-jml" style="margin-top:8px">Belum ada yang dipilih. Ketuk nama yang ikut.</div>
       </div>
 
       <div id="box-menu" style="display:none">
@@ -292,8 +362,8 @@
   <!-- RIWAYAT -->
   <div class="page" id="p-riwayat">
     <div class="seg" style="background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)">
-      <button id="rw-makan" class="on" onclick="setRiwayat('makan')">🍜 Makan bersama</button>
-      <button id="rw-bayar" onclick="setRiwayat('bayar')">💸 Pembayaran</button>
+      <button id="rw-makan" class="on" onclick="setRiwayat('makan')">Makan bersama</button>
+      <button id="rw-bayar" onclick="setRiwayat('bayar')">Pembayaran</button>
     </div>
     <section id="sec-rw-makan">
       <h2><span class="dot" style="background:var(--orange)"></span>Riwayat makan bersama</h2>
@@ -321,7 +391,7 @@
       <h2><span class="dot" style="background:var(--orange)"></span>Struk</h2>
       <div class="chips" id="q-tabs"></div>
       <div class="sbox">
-        <div class="shead"><b id="q-judul">Struk 1</b><button class="del" onclick="qHapusStruk()">🗑 Hapus struk ini</button></div>
+        <div class="shead"><b id="q-judul">Struk 1</b><button class="del" onclick="qHapusStruk()">Hapus struk ini</button></div>
         <label>Tempat / keterangan</label>
         <input id="q-ket" placeholder="Contoh: Makan siang di Warung A" oninput="S().ket=this.value;qTabs();qHitung()">
         <div class="row2">
@@ -332,7 +402,7 @@
         <div class="seg"><button id="q-seg-rata" onclick="qCara('Rata')">Bagi rata</button><button id="q-seg-menu" onclick="qCara('Per menu')">Per menu</button></div>
         <div id="q-box-rata">
           <label>Siapa yang ikut?</label>
-          <div class="chips" id="q-peserta"></div>
+          <div class="chips pilihan" id="q-peserta"></div>
         </div>
         <div id="q-box-menu" style="display:none">
           <label>Menu</label>
@@ -352,9 +422,9 @@
     <section>
       <h2><span class="dot" style="background:var(--red)"></span>Total akhir</h2>
       <div class="hasil" id="q-hasil"></div>
-      <button class="btn btn-teal submit" onclick="qBagikanGambar()">🖼 Bagikan sebagai gambar</button>
+      <button class="btn btn-teal submit" onclick="qBagikanGambar()">Bagikan sebagai gambar</button>
       <div class="row2" style="margin-top:10px">
-        <button class="btn btn-ghost" onclick="qSimpanGambar()">⬇ Simpan gambar</button>
+        <button class="btn btn-ghost" onclick="qSimpanGambar()">Simpan gambar</button>
         <button class="btn btn-ghost" onclick="qBagikan()">📤 Bagikan teks</button>
       </div>
       <button class="link" style="display:block;margin:10px auto 0" onclick="qBaru()">Mulai split baru</button>
@@ -363,31 +433,61 @@
 </main>
 
 <nav>
-  <button class="on" data-p="ringkasan" onclick="buka('ringkasan')"><span class="ic">📊</span>Ringkasan</button>
-  <button data-p="makan" onclick="buka('makan')"><span class="ic">🍜</span>Catat</button>
-  <button data-p="bayar" onclick="buka('bayar')"><span class="ic">💸</span>Pelunasan</button>
-  <button data-p="riwayat" onclick="buka('riwayat')"><span class="ic">🧾</span>Riwayat</button>
-  <button data-p="cepat" onclick="buka('cepat')"><span class="ic">⚡</span>Split cepat</button>
+  <button class="on" data-p="ringkasan" onclick="buka('ringkasan')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span>Ringkasan</button>
+  <button data-p="makan" onclick="buka('makan')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>Catat</button>
+  <button data-p="bayar" onclick="buka('bayar')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l-3-3M21 17H8l3 3"/></svg></span>Pelunasan</button>
+  <button data-p="riwayat" onclick="buka('riwayat')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Riwayat</button>
+  <button data-p="cepat" onclick="buka('cepat')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Split cepat</button>
 </nav>
 
 <div class="toast" id="toast"></div>
 <div class="layar" id="layar-grup">
   <div class="lbox">
-    <div class="lhead"><div><div class="ljudul">Split Bill</div><div class="small">Bayar Patungan bareng teman</div></div><button class="x" id="tutup-grup" onclick="tutupGrup()" style="width:36px;height:36px">×</button></div>
-    <div class="status" id="g-status"></div>
-    <div id="g-daftar"></div>
-    <section class="gsec">
-      <h2>➕ Buat grup baru</h2>
-      <label>Nama grup</label><input id="g-namabaru" maxlength="40" placeholder="Contoh: Geng Kantor">
-      <label>Nama Anda di grup</label><input id="g-saya" maxlength="30" placeholder="Contoh: Ikal">
-      <button class="btn btn-teal submit" id="g-buat" onclick="buatGrup()">Buat grup</button>
-    </section>
-    <section class="gsec">
-      <h2>🔑 Gabung grup</h2>
-      <label>Kode undangan dari teman</label><input id="g-kodegabung" maxlength="12" placeholder="Contoh: KOPI-7Q4M" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
-      <button class="btn btn-ghost submit" id="g-gabung" onclick="gabungGrup()">Gabung</button>
-    </section>
-    <p class="small" style="text-align:center">Tanpa daftar akun. Data grup hanya bisa dilihat anggota yang punya kode. <a href="https://haikalong.github.io/splitapk/privacy.html" target="_blank" style="color:var(--muted)">Kebijakan privasi</a></p>
+    <div id="g-awal" class="awal">
+      <div class="awal-ilus"><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="120" cy="104" r="84" fill="#DCEFE6"/>
+  <path d="M30 168c18-8 34-6 50 0" stroke="#B9DCCB" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g transform="rotate(-6 120 100)">
+    <path d="M88 38h64v112l-8-6-8 6-8-6-8 6-8-6-8 6-8-6-8 6z" fill="#fff" stroke="#CFE5DA" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="99" y="54" width="42" height="6" rx="3" fill="#00796B"/>
+    <rect x="99" y="70" width="30" height="5" rx="2.5" fill="#CFE5DA"/><rect x="133" y="70" width="8" height="5" rx="2.5" fill="#CFE5DA"/>
+    <rect x="99" y="82" width="24" height="5" rx="2.5" fill="#CFE5DA"/><rect x="133" y="82" width="8" height="5" rx="2.5" fill="#CFE5DA"/>
+    <rect x="99" y="94" width="34" height="5" rx="2.5" fill="#CFE5DA"/><rect x="133" y="94" width="8" height="5" rx="2.5" fill="#CFE5DA"/>
+    <path d="M99 110h42" stroke="#CFE5DA" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="99" y="118" width="20" height="7" rx="3.5" fill="#004D40"/><rect x="125" y="118" width="16" height="7" rx="3.5" fill="#004D40"/>
+  </g>
+  <path d="M152 70c18 2 28 10 34 22" stroke="#7FBFA6" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+  <path d="M86 122c-16 4-26 14-30 26" stroke="#7FBFA6" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+  <path d="M150 136c14 6 22 14 26 24" stroke="#7FBFA6" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+  <g><circle cx="194" cy="104" r="17" fill="#fff"/><circle cx="194" cy="99" r="6" fill="#26A69A"/><path d="M183 115c2-6 6-8 11-8s9 2 11 8" fill="#26A69A"/></g>
+  <g><circle cx="50" cy="156" r="17" fill="#fff"/><circle cx="50" cy="151" r="6" fill="#00796B"/><path d="M39 167c2-6 6-8 11-8s9 2 11 8" fill="#00796B"/></g>
+  <g><circle cx="182" cy="168" r="17" fill="#fff"/><circle cx="182" cy="163" r="6" fill="#4DB6AC"/><path d="M171 179c2-6 6-8 11-8s9 2 11 8" fill="#4DB6AC"/></g>
+  <g><circle cx="64" cy="58" r="13" fill="#F7C948"/><circle cx="64" cy="58" r="8.5" fill="none" stroke="#E0A800" stroke-width="2"/></g>
+  <circle cx="200" cy="44" r="4" fill="#9ED3BD"/><circle cx="40" cy="100" r="3" fill="#9ED3BD"/>
+</svg></div>
+      <div class="awal-judul">Split Bill</div>
+      <div class="awal-sub">Bagi tagihan bareng teman,<br>adil dan tanpa ribet.</div>
+      <button class="pil pil-utama" onclick="lihatKelola()"><span class="pil-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.4 0 4.1 1.6 4.5 4.5"/></svg></span><span><b>Grup patungan</b><small>Catat utang bersama teman, terlihat di HP semua anggota.</small></span><span class="pil-ar">›</span></button>
+      <button class="pil" onclick="mulaiCepat()"><span class="pil-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Split cepat</b><small>Hitung satu tagihan sekarang. Tanpa grup, tanpa internet.</small></span><span class="pil-ar">›</span></button>
+      <div class="awal-kaki">Tanpa daftar akun · <a href="https://haikalong.github.io/splitapk/privacy.html" target="_blank">Kebijakan privasi</a></div>
+    </div>
+    <div id="g-kelola" style="display:none">
+      <div class="khead"><button class="kembali" onclick="kembaliGrup()" aria-label="Kembali">←</button><div class="ktitle">Grup patungan</div></div>
+      <div class="status" id="g-status"></div>
+      <div id="g-daftar"></div>
+      <section class="gsec">
+        <h2>Buat grup baru</h2>
+        <label>Nama grup</label><input id="g-namabaru" maxlength="40" placeholder="Contoh: Geng Kantor">
+        <label>Nama Anda di grup</label><input id="g-saya" maxlength="30" placeholder="Contoh: Ikal">
+        <button class="btn btn-teal submit" id="g-buat" onclick="buatGrup()">Buat grup</button>
+      </section>
+      <section class="gsec">
+        <h2>Gabung grup</h2>
+        <label>Kode undangan dari teman</label><input id="g-kodegabung" maxlength="12" placeholder="Contoh: KOPI-7Q4M" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
+        <button class="btn btn-ghost submit" id="g-gabung" onclick="gabungGrup()">Gabung</button>
+      </section>
+      <p class="small" style="text-align:center">Data grup hanya bisa dilihat anggota yang punya kode.</p>
+    </div>
   </div>
 </div>
 <div class="modal" id="layar-saya">
@@ -402,9 +502,9 @@
 <div class="modal" id="hasilModal" onclick="if(event.target===this)tutupHasil()">
   <div class="box">
     <div id="hasilIsi"></div>
-    <button class="btn btn-teal submit" style="margin-top:4px" onclick="hasilBagikan()">🖼 Bagikan sebagai gambar</button>
+    <button class="btn btn-teal submit" style="margin-top:4px" onclick="hasilBagikan()">Bagikan sebagai gambar</button>
     <div class="row2" style="margin-top:10px">
-      <button class="btn btn-ghost" onclick="hasilSimpan()">⬇ Simpan PNG</button>
+      <button class="btn btn-ghost" onclick="hasilSimpan()">Simpan PNG</button>
       <button class="btn btn-ghost" onclick="tutupHasil()">Tutup</button>
     </div>
   </div>
@@ -441,6 +541,7 @@ const isSaldoAwal = t => /^saldo awal/i.test(t.tempat||"");
 function toast(msg, err){ const t=$("toast"); t.textContent=msg; t.className="toast"+(err?" err":""); t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none", err?8000:3500); }
 
 function buka(p){
+  if(!GID && p!=="cepat"){ tampilGrup(); return; }
   document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on", e.id==="p-"+p));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.p===p));
   window.scrollTo(0,0);
@@ -449,6 +550,7 @@ function buka(p){
 /* ---------- Data ---------- */
 async function muat(){
   D = KOSONG(); render();
+  { const g = bacaGrupLokal(); if(!(g.aktif && g.daftar.some(x=>x.gid===g.aktif))) tampilGrup("awal"); }
   try{
     FB = await import("./vendor/firebase.mjs");
     const app = FB.initializeApp(FIREBASE);
@@ -457,14 +559,14 @@ async function muat(){
     const auth = FB.getAuth(app);
     FB.onAuthStateChanged(auth, u=>{
       if(u){ if(uid!==u.uid){ uid = u.uid; bukaAktif(); } }
-      else FB.signInAnonymously(auth).catch(e=>{ $("sub").textContent = "Tidak terhubung"; status("g-status","err","Butuh koneksi internet untuk pertama kali. Periksa sinyal lalu buka ulang aplikasi."); tampilGrup(); });
+      else FB.signInAnonymously(auth).catch(e=>{ $("sub").textContent = "Tidak terhubung"; status("g-status","err","Butuh koneksi internet untuk membuat atau membuka grup. Split cepat tetap bisa dipakai."); if(!BEBAS && !GID) tampilGrup(); });
     });
   }catch(e){ $("sub").textContent = "Gagal memuat"; toast("Gagal memuat: "+(e.message||e), true); }
 }
 function bukaAktif(){
   const g = bacaGrupLokal();
   if(g.aktif && g.daftar.some(x=>x.gid===g.aktif)) langganan(g.aktif);
-  else { G = null; GID = null; D = KOSONG(); render(); tampilGrup(); }
+  else { G = null; GID = null; D = KOSONG(); render(); if(!BEBAS) tampilGrup(); else $("sub").textContent = "Split cepat · tanpa grup"; }
 }
 function lepasSemua(){ lepas.forEach(f=>{ try{ f(); }catch(e){} }); lepas = []; }
 function langganan(gid){
@@ -588,10 +690,8 @@ function render(){
   if(sy && D.anggota.includes(sy) && bawaanGid!==GID){ $("m-byr").value = sy; $("t-dari").value = sy; bawaanGid = GID; if($("t-dari").value===$("t-ke").value && D.anggota.length>1) $("t-ke").selectedIndex = D.anggota[0]===sy ? 1 : 0; }
   if($("t-dari").value===$("t-ke").value && D.anggota.length>1) $("t-ke").selectedIndex = 1;
   const pilih = new Set([...document.querySelectorAll("#m-peserta .chip.on")].map(e=>e.dataset.n));
-  // Nama yang baru muncul (misalnya anggota baru) otomatis tercentang; pilihan lama dipertahankan.
-  let dikenal = []; try{ dikenal = JSON.parse($("m-peserta").dataset.dikenal||"[]"); }catch(e){}
-  $("m-peserta").innerHTML = D.anggota.map(n=>`<span class="chip ${pilih.has(n)||!dikenal.includes(n)?"on":""}" data-n="${esc(n)}" onclick="this.classList.toggle('on');preview()">${esc(n)}</span>`).join("");
-  $("m-peserta").dataset.dikenal = JSON.stringify(D.anggota);
+  // Tidak ada yang otomatis ikut: pengguna memilih sendiri. Pilihan yang sudah dibuat dipertahankan.
+  $("m-peserta").innerHTML = D.anggota.map(n=>`<span class="chip ${pilih.has(n)?"on":""}" data-n="${esc(n)}" onclick="this.classList.toggle('on');preview()">${esc(n)}</span>`).join("");
   if(!$("menu-rows").children.length) { tambahBarisMenu(); tambahBarisMenu(); }
   else document.querySelectorAll("#menu-rows select").forEach(s=>{ const v=s.value; s.innerHTML=opsi; if(D.anggota.includes(v)) s.value=v; });
 
@@ -622,7 +722,7 @@ function renderRiwayat(){
     return `<div class="hist"><div class="top"><span><span class="tag ${sa?"s":"m"}">${sa?"SALDO AWAL":t.cara==="Rata"?"RATA":"PER MENU"}</span>${esc(t.tempat)}</span><span>${rp(t.total)}</span></div>
       <div class="meta">${fmtTgl(t.tanggal)} · dibayar ${esc(t.pembayar)} · ${esc(t.id)}</div>
       ${b.length?`<details><summary>Bagian tiap orang</summary>${b.map(y=>`<div><span>${esc(y.nama)}${y.nama===t.pembayar?" (yang bayar)":""}</span><span>${rp(y.nilai)}</span></div>`).join("")}</details>`:""}
-      <div class="act"><button class="hasil-btn" onclick="bukaHasil(${jsArg(t.id)},${t.baris})">🖼 Hasil</button><button class="del" onclick="hapusMakan(this,${jsArg(t.id)},${t.baris})">🗑 Hapus</button></div>
+      <div class="act"><button class="hasil-btn" onclick="bukaHasil(${jsArg(t.id)},${t.baris})">Hasil</button><button class="del" onclick="hapusMakan(this,${jsArg(t.id)},${t.baris})">Hapus</button></div>
     </div>`;
   }).join("") : `<div class="small">Belum ada catatan makan.</div>`;
 
@@ -643,7 +743,7 @@ function renderRiwayat(){
     if(orangRw!=="Semua") tag = x.dari===orangRw ? `<span class="tag k">KELUAR</span>` : `<span class="tag d">MASUK</span>`;
     return `<div class="hist"><div class="top"><span>${tag}${esc(x.dari)} → ${esc(x.ke)}</span><span>${rp(x.jumlah)}</span></div>
       <div class="meta">${fmtTgl(x.tanggal)}${x.catatan?" · "+esc(x.catatan):""}</div>
-      <div class="act"><button class="del" onclick="hapusBayar(this,${x.baris},${jsArg(x.dari)},${jsArg(x.ke)},${x.jumlah})">🗑 Hapus</button></div>
+      <div class="act"><button class="del" onclick="hapusBayar(this,${x.baris},${jsArg(x.dari)},${jsArg(x.ke)},${x.jumlah})">Hapus</button></div>
     </div>`;
   }).join("") : `<div class="small" style="margin-top:8px">Belum ada pembayaran${orangRw!=="Semua"?" untuk "+esc(orangRw):""}.</div>`;
 }
@@ -701,6 +801,7 @@ function preview(){
   let html = "";
   if(cara==="Rata"){
     const p = [...document.querySelectorAll("#m-peserta .chip.on")].map(e=>e.dataset.n);
+    $("m-jml").textContent = p.length ? `${p.length} dari ${D.anggota.length} orang ikut` : "Belum ada yang dipilih. Ketuk nama yang ikut.";
     if(!p.length) html = `<span class="warn">Pilih minimal satu peserta.</span>`;
     else { const s = tot/p.length; html = p.map(n=>`<div><span>${esc(n)}${n===byr?" (yang bayar)":""}</span><b>${rp(s)}</b></div>`).join(""); }
   } else {
@@ -895,21 +996,31 @@ async function cadangkan(){
 const HURUF = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function kodeAcak(){ const a = new Uint32Array(8); crypto.getRandomValues(a); const k = [...a].map(x=>HURUF[x%HURUF.length]).join(""); return k.slice(0,4)+"-"+k.slice(4); }
 function rapikanKode(v){ const k = String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,""); return k.length===8 ? k.slice(0,4)+"-"+k.slice(4) : null; }
-function tampilGrup(){
+let BEBAS = false; // pengguna memilih Split cepat tanpa grup
+function tampilGrup(mode){
   const g = bacaGrupLokal();
-  $("tutup-grup").style.display = GID ? "block" : "none";
+  const kelola = mode==="kelola" || (mode!=="awal" && !!GID);
+  $("g-awal").style.display = kelola ? "none" : "flex";
+  $("g-kelola").style.display = kelola ? "block" : "none";
   $("g-daftar").innerHTML = g.daftar.length ? `<h2 style="margin:16px 0 0;font-size:17px">Grup saya</h2>` + g.daftar.map(x=>`
     <div class="gitem ${x.gid===GID?"on":""}">
       <div class="gn">${esc(x.nama)}<small>${esc(x.kode||"")}${x.saya?` · sebagai ${esc(x.saya)}`:""}</small></div>
       ${x.gid===GID ? `<span class="small" style="color:var(--teal);font-weight:700">Aktif</span>` : `<button class="btn btn-teal btn-s" onclick="pindahGrup(${jsArg(x.gid)})">Buka</button>`}
     </div>`).join("") + (GID ? `<div class="row2" style="margin-top:10px">
-      <button class="btn btn-ghost btn-s" onclick="keluarGrup()">🚪 Keluar dari grup aktif</button>
-      ${G && G.pembuat===uid ? `<button class="btn btn-red btn-s" onclick="hapusGrup()">🗑 Hapus grup aktif</button>` : `<span></span>`}
+      <button class="btn btn-ghost btn-s" onclick="keluarGrup()">Keluar dari grup aktif</button>
+      ${G && G.pembuat===uid ? `<button class="btn btn-red btn-s" onclick="hapusGrup()">Hapus grup aktif</button>` : `<span></span>`}
     </div>` : "") : "";
   $("layar-grup").style.display = "block";
 }
 function bukaGrup(){ status("g-status",""); tampilGrup(); }
 function tutupGrup(){ if(GID) $("layar-grup").style.display = "none"; }
+function lihatKelola(){ tampilGrup("kelola"); $("layar-grup").scrollTo(0,0); }
+function kembaliGrup(){ if(GID) tutupGrup(); else tampilGrup("awal"); }
+function mulaiCepat(){
+  BEBAS = true; $("layar-grup").style.display = "none";
+  if(!GID){ $("grup-nama").textContent = "Pilih grup"; $("sub").textContent = "Split cepat · tanpa grup"; }
+  buka("cepat");
+}
 function pindahGrup(gid){ const g = bacaGrupLokal(); g.aktif = gid; simpanGrupLokal(g); $("layar-grup").style.display = "none"; langganan(gid); }
 function keluarLokal(gid){
   const g = bacaGrupLokal(); g.daftar = g.daftar.filter(x=>x.gid!==gid); if(g.aktif===gid) g.aktif = g.daftar[0] ? g.daftar[0].gid : null; simpanGrupLokal(g);
@@ -930,7 +1041,7 @@ async function buatGrup(){
     await FB.setDoc(FB.doc(db,"kode",kode), {gid:ref.id});
     const g = bacaGrupLokal(); g.daftar.push({gid:ref.id, nama, kode, saya}); g.aktif = ref.id; simpanGrupLokal(g);
     $("g-namabaru").value = ""; $("g-saya").value = ""; status("g-status","");
-    $("layar-grup").style.display = "none"; langganan(ref.id);
+    $("layar-grup").style.display = "none"; BEBAS = false; langganan(ref.id); buka("ringkasan");
     toast(`Grup "${nama}" dibuat ✓ Bagikan kode ${kode} ke teman.`);
   }catch(e){ status("g-status","err","Gagal membuat grup: "+(e.message||e)); }
   finally{ btn.disabled = false; }
@@ -948,7 +1059,7 @@ async function gabungGrup(){
     const snap = await FB.getDoc(ref), data = snap.data();
     const g = bacaGrupLokal(); if(!g.daftar.some(x=>x.gid===gid)) g.daftar.push({gid, nama:data.nama, kode:data.kode}); g.aktif = gid; simpanGrupLokal(g);
     $("g-kodegabung").value = ""; status("g-status","");
-    $("layar-grup").style.display = "none"; langganan(gid);
+    $("layar-grup").style.display = "none"; BEBAS = false; langganan(gid); buka("ringkasan");
     toast(`Bergabung ke "${data.nama}" ✓`);
   }catch(e){ status("g-status","err", e.code==="permission-denied" ? "Tidak bisa bergabung ke grup ini." : (e.message||String(e))); }
   finally{ btn.disabled = false; }
@@ -1069,9 +1180,13 @@ async function kirimMakan(){
     if(!data.menu.length) return toast("Isi menu dan harga.", true);
   }
   if(await kirim("transaksi", data, $("m-kirim"))){
-    toast("Tersimpan ✓"); $("m-tmp").value=""; $("m-tot").value=""; $("m-servis").value=""; $("m-pajak").value=""; $("menu-rows").innerHTML=""; tambahBarisMenu(); tambahBarisMenu();
+    toast("Tersimpan ✓"); document.querySelectorAll("#m-peserta .chip.on").forEach(e=>e.classList.remove("on")); $("m-tmp").value=""; $("m-tot").value=""; $("m-servis").value=""; $("m-pajak").value=""; $("menu-rows").innerHTML=""; tambahBarisMenu(); tambahBarisMenu();
     tutupStruk(); buka("ringkasan");
   }
+}
+function pilihSemuaPeserta(){
+  const c = [...document.querySelectorAll("#m-peserta .chip")], semua = c.length && c.every(e=>e.classList.contains("on"));
+  c.forEach(e=>e.classList.toggle("on", !semua)); preview();
 }
 async function kirimTransfer(){
   const data = {tanggal:$("t-tgl").value, dari:$("t-dari").value, ke:$("t-ke").value, jumlah:Number($("t-jml").value), catatan:$("t-cat").value.trim()};
