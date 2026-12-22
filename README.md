@@ -2,11 +2,15 @@
 
 Aplikasi Android untuk mencatat patungan makan atau jalan bareng: utang per pasangan (dua arah saling dikurangi), catat bagi rata atau per menu, pelunasan, riwayat, dan Split cepat dengan hasil berupa gambar.
 
-Semua data tersimpan **hanya di HP pengguna**. Tidak ada server, akun, iklan, atau analitik. Setiap orang yang memasang aplikasi mulai dari nol.
+**Versi 2:** data grup tersimpan di Firebase (Cloud Firestore, wilayah Jakarta) dengan login anonim. Pengguna membuat grup atau bergabung dengan kode undangan, lalu semua anggota melihat data yang sama secara langsung. Tidak ada iklan atau analitik. Aturan keamanan database ada di `firestore.rules`.
+
+**Versi 1** (semua data hanya di HP pengguna) diarsipkan di branch `versi-1`.
 
 ## Isi repo
 
 - `index.html`: seluruh aplikasi (HTML, CSS, JavaScript dalam satu file).
+- `vendor/firebase.mjs`: Firebase JS SDK (app, auth, firestore) yang sudah dibundel, supaya aplikasi tidak bergantung pada CDN.
+- `firestore.rules`: aturan keamanan database (ditempel manual di Firebase console → Firestore → Rules).
 - `android-app/`: pengaturan Capacitor yang membungkus `index.html` menjadi aplikasi Android (`com.haikalong.bayarpatungan`).
 - `.github/workflows/build.yml`: membangun aplikasi otomatis setiap ada perubahan. Hasilnya di halaman Releases:
   - `BayarPatungan.aab` untuk diunggah ke Google Play Console,

@@ -4,7 +4,7 @@
   "private": true,
   "description": "Split Bill: Bayar Patungan untuk Android, dibangun dengan Capacitor dari index.html di root repo.",
   "scripts": {
-    "siapkan-web": "rm -rf www && mkdir -p www && cp ../index.html www/ && cp -r ../icons www/"
+    "siapkan-web": "rm -rf www && mkdir -p www && cp ../index.html www/ && cp -r ../icons ../vendor www/"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

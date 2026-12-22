@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function masuk() { return request.auth != null; }
+    function anggota(gid) {
+      return masuk() && request.auth.uid in get(/databases/$(db)/documents/grup/$(gid)).data.uids;
+    }
+    match /kode/{k} {
+      allow get: if masuk();
+      allow create: if masuk() && request.resource.data.keys().hasOnly(['gid'])
+                    && anggota(request.resource.data.gid);
+      allow delete: if masuk() && anggota(resource.data.gid);
+    }
+    match /grup/{gid} {
+      allow get: if masuk() && request.auth.uid in resource.data.uids;
+      allow create: if masuk()
+        && request.resource.data.uids == [request.auth.uid]
+        && request.resource.data.pembuat == request.auth.uid;
+      allow update: if masuk() && (
+        (request.auth.uid in resource.data.uids
+          && request.resource.data.pembuat == resource.data.pembuat
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nama','anggota','uids','diubah'])
+          && (request.resource.data.uids == resource.data.uids
+              || request.resource.data.uids == resource.data.uids.removeAll([request.auth.uid])))
+        ||
+        (!(request.auth.uid in resource.data.uids)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uids'])
+          && request.resource.data.uids == resource.data.uids.concat([request.auth.uid]))
+      );
+      allow delete: if masuk() && request.auth.uid == resource.data.pembuat;
+      match /{koleksi}/{doc} {
+        allow read: if anggota(gid);
+        allow create, update: if anggota(gid) && request.resource.data.size() < 30;
+        allow delete: if anggota(gid);
+      }
+    }
+  }
+}

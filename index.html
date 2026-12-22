@@ -145,6 +145,19 @@
   .page{display:none}.page.on{display:block}
   .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90%;display:none}
   .toast.err{background:var(--red)}
+  .grupbtn{margin-top:8px;background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kodebox{background:var(--purple-l);border-radius:12px;padding:12px;text-align:center}
+  .kode{font-size:28px;font-weight:800;letter-spacing:4px;color:var(--purple);margin-top:4px}
+  .layar{position:fixed;inset:0;background:var(--bg);z-index:25;overflow-y:auto;display:none}
+  .lbox{max-width:520px;margin:0 auto;padding:20px 14px 40px}
+  .lhead{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--teal) 0%,#26A69A 60%,#4DB6AC 100%);color:#fff;border-radius:var(--r);padding:18px}
+  .ljudul{font-size:24px;font-weight:800}
+  .lhead .small{color:rgba(255,255,255,.9)}
+  .gsec{margin-top:14px}
+  .gitem{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:12px;margin-top:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);border:2px solid transparent}
+  .gitem.on{border-color:var(--teal)}
+  .gitem .gn{flex:1;font-weight:700}
+  .gitem .gn small{display:block;font-weight:400;color:var(--muted);letter-spacing:1px}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
   .modal .box{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:360px}
   .hasil-btn{border:0;background:var(--teal-l);color:var(--teal);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;margin-right:8px}
@@ -162,7 +175,8 @@
 <body>
 <header>
   <h1>Split Bill</h1>
-  <p id="sub">Bayar Patungan · data tersimpan di HP ini</p>
+  <button class="grupbtn" id="grup-btn" onclick="bukaGrup()">👥 <span id="grup-nama">Pilih grup</span> ▾</button>
+  <p id="sub">Menghubungkan…</p>
 </header>
 
 <main>
@@ -172,7 +186,8 @@
     <section id="sambutan" style="display:none;margin:0 0 14px;border:2px solid var(--teal)">
       <h2>👋 Selamat datang</h2>
       <p style="margin:0 0 6px;font-size:14px">Catat patungan makan atau jalan bareng teman, dan lihat siapa harus transfer ke siapa.</p>
-      <p style="margin:0;font-size:14px"><b>Langkah pertama:</b> tambahkan nama anggota grup di bagian <b>Anggota</b> di bawah, termasuk nama Anda sendiri.</p>
+      <p style="margin:0 0 10px;font-size:14px"><b>Langkah berikutnya:</b> ajak teman bergabung dengan kode grup di bawah, lalu tambahkan nama mereka di bagian <b>Anggota</b>.</p>
+      <button class="btn btn-teal" style="width:100%" onclick="bagikanKode()">📨 Bagikan kode grup</button>
     </section>
     <div class="kpis">
       <div class="kpi k1"><div class="l">Utang belum beres</div><div class="v" id="k1">-</div></div>
@@ -201,15 +216,15 @@
     </section>
 
     <section>
-      <h2><span class="dot" style="background:var(--purple)"></span>Data</h2>
-      <p class="small" style="margin:0 0 10px">Semua catatan tersimpan hanya di HP ini, tidak dikirim ke server mana pun. Buat cadangan sebelum ganti HP atau menghapus aplikasi.</p>
-      <div class="row2">
-        <button class="btn btn-ghost" onclick="cadangkan()">💾 Cadangkan</button>
-        <button class="btn btn-ghost" onclick="$('file-pulih').click()">📂 Pulihkan</button>
+      <h2><span class="dot" style="background:var(--purple)"></span>Grup</h2>
+      <div class="kodebox"><div class="small">Kode undangan grup <b id="g-nama2"></b></div><div class="kode" id="g-kode">-</div></div>
+      <div class="row2" style="margin-top:10px">
+        <button class="btn btn-teal" onclick="bagikanKode()">📨 Bagikan kode</button>
+        <button class="btn btn-ghost" onclick="bukaGrup()">👥 Kelola grup</button>
       </div>
-      <input type="file" id="file-pulih" accept=".json,application/json" style="display:none" onchange="pulihkan(this)">
-      <button class="link" style="color:var(--red);display:block;margin:10px auto 0" onclick="hapusSemua()">Hapus semua data</button>
-      <p class="small" style="text-align:center;margin:8px 0 0"><a href="https://haikalong.github.io/splitapk/privacy.html" target="_blank" style="color:var(--muted)">Kebijakan privasi</a> · versi <span id="versi">1.0</span></p>
+      <p class="small" style="margin:10px 0 0">Data grup tersimpan di server dan terlihat sama di HP semua anggota. Simpan kode ini: kalau aplikasi dihapus, Anda bisa masuk lagi dengan kode yang sama.</p>
+      <button class="link" style="display:block;margin:8px auto 0" onclick="cadangkan()">💾 Unduh salinan data grup</button>
+      <p class="small" style="text-align:center;margin:8px 0 0"><a href="https://haikalong.github.io/splitapk/privacy.html" target="_blank" style="color:var(--muted)">Kebijakan privasi</a> · versi <span id="versi">2.0</span></p>
     </section>
   </div>
 
@@ -283,6 +298,7 @@
     <section id="sec-rw-makan">
       <h2><span class="dot" style="background:var(--orange)"></span>Riwayat makan bersama</h2>
       <div id="riwayat-makan"></div>
+      <details id="log-box" style="margin-top:10px;display:none"><summary class="small" style="cursor:pointer">Riwayat penghapusan</summary><div id="log-hapus"></div></details>
     </section>
     <section id="sec-rw-bayar" style="display:none">
       <h2><span class="dot" style="background:var(--green)"></span>Riwayat pembayaran</h2>
@@ -355,6 +371,34 @@
 </nav>
 
 <div class="toast" id="toast"></div>
+<div class="layar" id="layar-grup">
+  <div class="lbox">
+    <div class="lhead"><div><div class="ljudul">Split Bill</div><div class="small">Bayar Patungan bareng teman</div></div><button class="x" id="tutup-grup" onclick="tutupGrup()" style="width:36px;height:36px">×</button></div>
+    <div class="status" id="g-status"></div>
+    <div id="g-daftar"></div>
+    <section class="gsec">
+      <h2>➕ Buat grup baru</h2>
+      <label>Nama grup</label><input id="g-namabaru" maxlength="40" placeholder="Contoh: Geng Kantor">
+      <label>Nama Anda di grup</label><input id="g-saya" maxlength="30" placeholder="Contoh: Ikal">
+      <button class="btn btn-teal submit" id="g-buat" onclick="buatGrup()">Buat grup</button>
+    </section>
+    <section class="gsec">
+      <h2>🔑 Gabung grup</h2>
+      <label>Kode undangan dari teman</label><input id="g-kodegabung" maxlength="12" placeholder="Contoh: KOPI-7Q4M" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
+      <button class="btn btn-ghost submit" id="g-gabung" onclick="gabungGrup()">Gabung</button>
+    </section>
+    <p class="small" style="text-align:center">Tanpa daftar akun. Data grup hanya bisa dilihat anggota yang punya kode. <a href="https://haikalong.github.io/splitapk/privacy.html" target="_blank" style="color:var(--muted)">Kebijakan privasi</a></p>
+  </div>
+</div>
+<div class="modal" id="layar-saya">
+  <div class="box">
+    <h3>Siapa Anda di grup ini?</h3>
+    <p>Pilih nama Anda, atau tambahkan kalau belum ada. Nama ini dipakai sebagai pembayar bawaan dan pencatat penghapusan.</p>
+    <div class="chips" id="saya-pilih" style="margin:12px 0"></div>
+    <div class="addm"><input id="saya-baru" maxlength="30" placeholder="Nama Anda"><button class="btn btn-teal" onclick="sayaBaru()">Tambah</button></div>
+    <button class="link" style="display:block;margin:10px auto 0" onclick="$('layar-saya').style.display='none'">Lewati</button>
+  </div>
+</div>
 <div class="modal" id="hasilModal" onclick="if(event.target===this)tutupHasil()">
   <div class="box">
     <div id="hasilIsi"></div>
@@ -367,21 +411,22 @@
 </div>
 
 <script>
-/* ====== Penyimpanan lokal: semua data hanya ada di HP pengguna ====== */
-const DATA_KEY = "bayarPatungan.data";
-const KOSONG = ()=>({versi:1, seq:0, anggota:[], transaksi:[], menu:[], transfer:[]});
-function bacaLokal(){
-  try{
-    const d = JSON.parse(localStorage.getItem(DATA_KEY)||"null");
-    if(d && Array.isArray(d.anggota) && Array.isArray(d.transaksi)) return Object.assign(KOSONG(), d);
-  }catch(e){}
-  return KOSONG();
-}
-function simpanLokal(){
-  try{ localStorage.setItem(DATA_KEY, JSON.stringify(D)); }
-  catch(e){ throw new Error("Penyimpanan HP penuh atau tidak bisa dipakai. Buat cadangan lalu hapus data lama."); }
-}
-/* ==================================================================== */
+/* ====== Versi 2: data grup bersama lewat Firebase ====== */
+const FIREBASE = {
+  apiKey: "AIzaSyCwAg70qJx8flo6_58pzaazleVIPTD2-8c",
+  authDomain: "bayar-patungan.firebaseapp.com",
+  projectId: "bayar-patungan",
+  storageBucket: "bayar-patungan.firebasestorage.app",
+  messagingSenderId: "658001409320",
+  appId: "1:658001409320:web:e5e97c6400312ee6138c1d"
+};
+const GRUP_KEY = "bayarPatungan.grup";      // daftar grup yang pernah dibuka di HP ini
+const KOSONG = ()=>({anggota:[], transaksi:[], menu:[], transfer:[], log:[]});
+let bawaanGid = null, FB = null, db = null, uid = null, GID = null, G = null, lepas = [], mentah = {transaksi:[], transfer:[], log:[]};
+function bacaGrupLokal(){ try{ const g = JSON.parse(localStorage.getItem(GRUP_KEY)||"null"); if(g && Array.isArray(g.daftar)) return g; }catch(e){} return {aktif:null, daftar:[]}; }
+function simpanGrupLokal(g){ try{ localStorage.setItem(GRUP_KEY, JSON.stringify(g)); }catch(e){} }
+const grupSaya = ()=> bacaGrupLokal().daftar.find(x=>x.gid===GID) || {};
+
 
 let D = null, cara = "Rata", hitung = null;
 const $ = id => document.getElementById(id);
@@ -402,8 +447,70 @@ function buka(p){
 }
 
 /* ---------- Data ---------- */
-function muat(){
-  D = bacaLokal();
+async function muat(){
+  D = KOSONG(); render();
+  try{
+    FB = await import("./vendor/firebase.mjs");
+    const app = FB.initializeApp(FIREBASE);
+    try{ db = FB.initializeFirestore(app, {localCache: FB.persistentLocalCache({tabManager: FB.persistentMultipleTabManager()})}); }
+    catch(e){ db = FB.initializeFirestore(app, {}); }
+    const auth = FB.getAuth(app);
+    FB.onAuthStateChanged(auth, u=>{
+      if(u){ if(uid!==u.uid){ uid = u.uid; bukaAktif(); } }
+      else FB.signInAnonymously(auth).catch(e=>{ $("sub").textContent = "Tidak terhubung"; status("g-status","err","Butuh koneksi internet untuk pertama kali. Periksa sinyal lalu buka ulang aplikasi."); tampilGrup(); });
+    });
+  }catch(e){ $("sub").textContent = "Gagal memuat"; toast("Gagal memuat: "+(e.message||e), true); }
+}
+function bukaAktif(){
+  const g = bacaGrupLokal();
+  if(g.aktif && g.daftar.some(x=>x.gid===g.aktif)) langganan(g.aktif);
+  else { G = null; GID = null; D = KOSONG(); render(); tampilGrup(); }
+}
+function lepasSemua(){ lepas.forEach(f=>{ try{ f(); }catch(e){} }); lepas = []; }
+function langganan(gid){
+  lepasSemua(); GID = gid; G = null; mentah = {transaksi:[], transfer:[], log:[]}; D = KOSONG();
+  const info = grupSaya();
+  $("grup-nama").textContent = info.nama || "Grup"; $("sub").textContent = "Memuat data grup…"; render();
+  const ref = FB.doc(db, "grup", gid);
+  const gagal = e=>{
+    if(GID!==gid) return;
+    if(e && e.code==="permission-denied"){ keluarLokal(gid); toast("Grup ini sudah dihapus atau Anda bukan anggotanya lagi.", true); }
+    else toast("Gagal memuat grup: "+(e.message||e), true);
+  };
+  lepas.push(FB.onSnapshot(ref, snap=>{
+    if(GID!==gid) return;
+    if(!snap.exists()){ keluarLokal(gid); toast("Grup ini sudah dihapus.", true); return; }
+    G = snap.data();
+    if(!(G.uids||[]).includes(uid)){ keluarLokal(gid); return; }
+    const g = bacaGrupLokal(), it = g.daftar.find(x=>x.gid===gid);
+    if(it && (it.nama!==G.nama || it.kode!==G.kode)){ it.nama = G.nama; it.kode = G.kode; simpanGrupLokal(g); }
+    olah();
+    if(!grupSaya().saya) tanyaSaya();
+  }, gagal));
+  for(const k of ["transaksi","transfer","log"]){
+    lepas.push(FB.onSnapshot(FB.collection(db, "grup", gid, k), {includeMetadataChanges:true}, snap=>{
+      if(GID!==gid) return;
+      mentah[k] = snap.docs.map(d=>({doc:d.id, ...d.data()}));
+      mentah.tunda = snap.metadata.hasPendingWrites; mentah.cache = snap.metadata.fromCache;
+      olah();
+    }, gagal));
+  }
+}
+// Ubah data mentah Firestore ke bentuk yang dipakai tampilan (sama seperti versi 1)
+function olah(){
+  if(!G) return;
+  const urut = (a,b)=>(a.waktu||0)-(b.waktu||0) || String(a.doc).localeCompare(String(b.doc));
+  const tx = [...mentah.transaksi].sort(urut), menu = [];
+  D = {anggota:[...(G.anggota||[])], transaksi:[], menu, transfer:[], log:[...mentah.log].sort((a,b)=>(b.waktu||0)-(a.waktu||0))};
+  tx.forEach((t,i)=>{
+    const id = "T" + String(i+1).padStart(3,"0");
+    D.transaksi.push({baris:i+1, id, doc:t.doc, tanggal:t.tanggal, tempat:t.tempat, pembayar:t.pembayar, total:Number(t.total)||0, cara:t.cara, peserta:t.peserta||"",
+      servis:t.servis, servisUnit:t.servisUnit, pajak:t.pajak, pajakUnit:t.pajakUnit, oleh:t.oleh});
+    (t.menu||[]).forEach(m=>menu.push({id, nama:m.nama, menu:m.menu||"", harga:Number(m.harga)||0}));
+  });
+  [...mentah.transfer].sort(urut).forEach((t,i)=>D.transfer.push({baris:i+1, doc:t.doc, tanggal:t.tanggal, dari:t.dari, ke:t.ke, jumlah:Number(t.jumlah)||0, catatan:t.catatan||"", oleh:t.oleh}));
+  $("grup-nama").textContent = G.nama || "Grup";
+  $("sub").textContent = `${(G.uids||[]).length} perangkat · ${mentah.tunda ? "menyimpan…" : (mentah.cache && !navigator.onLine ? "offline, tersimpan di HP" : "tersinkron")}`;
   render();
 }
 
@@ -471,11 +578,14 @@ function render(){
     </div></div>`).join("");
 
   $("anggota").innerHTML = D.anggota.length ? D.anggota.map(n=>`<span class="chip" onclick="hapusAnggota(${jsArg(n)})">${esc(n)}<span class="rm">×</span></span>`).join("") : `<span class="small">Belum ada anggota.</span>`;
-  $("sambutan").style.display = D.anggota.length<2 ? "block" : "none";
+  $("sambutan").style.display = G && D.anggota.length<2 ? "block" : "none";
+  $("g-kode").textContent = G ? (G.kode||"-") : "-"; $("g-nama2").textContent = G ? `"${G.nama}"` : "";
 
   // isi pilihan nama
   const opsi = D.anggota.map(n=>`<option>${esc(n)}</option>`).join("");
   for(const id of ["m-byr","t-dari","t-ke"]){ const v=$(id).value; $(id).innerHTML=opsi; if(D.anggota.includes(v)) $(id).value=v; }
+  const sy = grupSaya().saya;
+  if(sy && D.anggota.includes(sy) && bawaanGid!==GID){ $("m-byr").value = sy; $("t-dari").value = sy; bawaanGid = GID; if($("t-dari").value===$("t-ke").value && D.anggota.length>1) $("t-ke").selectedIndex = D.anggota[0]===sy ? 1 : 0; }
   if($("t-dari").value===$("t-ke").value && D.anggota.length>1) $("t-ke").selectedIndex = 1;
   const pilih = new Set([...document.querySelectorAll("#m-peserta .chip.on")].map(e=>e.dataset.n));
   // Nama yang baru muncul (misalnya anggota baru) otomatis tercentang; pilihan lama dipertahankan.
@@ -498,7 +608,13 @@ function setRiwayat(m){
 }
 function pilihOrang(n){ orangRw = n; renderRiwayat(); }
 
+function renderLog(){
+  const L = D.log||[];
+  $("log-box").style.display = L.length ? "block" : "none";
+  $("log-hapus").innerHTML = L.map(x=>`<div class="hist"><div class="top"><span><span class="tag k">DIHAPUS</span>${esc(x.jenis)}</span><span class="small">${esc(x.oleh||"-")}</span></div><div class="meta">${new Date(x.waktu||0).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})} · ${esc(x.isi)}</div></div>`).join("");
+}
 function renderRiwayat(){
+  renderLog();
   // Makan bersama
   const mk = [...D.transaksi].sort((a,b)=>(b.tanggal||"").localeCompare(a.tanggal||"") || (b.baris||0)-(a.baris||0));
   $("riwayat-makan").innerHTML = mk.length ? mk.map(t=>{
@@ -716,52 +832,174 @@ function lokal(aksi, d){
   }
   else throw new Error("Aksi tidak dikenal.");
 }
+// Simpan ke Firestore. Pemeriksaan isian memakai aturan yang sama dengan versi 1 (fungsi lokal) pada salinan data.
+// Penulisan tidak ditunggu sampai server membalas: tampilan langsung berubah dari salinan di HP, lalu tersinkron.
 async function kirim(aksi, data, tombol){
-  const cadangan = JSON.stringify(D);
-  try{ lokal(aksi, JSON.parse(JSON.stringify(data||{}))); simpanLokal(); render(); return true; }
-  catch(e){ D = JSON.parse(cadangan); toast(e.message||String(e), true); return false; }
+  if(!G || !GID){ toast("Pilih atau buat grup dulu.", true); tampilGrup(); return false; }
+  const d = JSON.parse(JSON.stringify(data||{}));
+  const asli = D;
+  try{ D = JSON.parse(JSON.stringify(asli)); lokal(aksi, JSON.parse(JSON.stringify(d))); }
+  catch(e){ D = asli; toast(e.message||String(e), true); return false; }
+  D = asli;
+  const ref = FB.doc(db, "grup", GID), saya = grupSaya().saya || "", now = Date.now();
+  const gagal = e=>toast("Gagal menyimpan ke server: "+(e.code==="permission-denied" ? "Anda bukan anggota grup ini lagi." : (e.message||e)), true);
+  try{
+    if(aksi==="transaksi"){
+      const tx = {tanggal:d.tanggal, tempat:String(d.tempat).trim(), pembayar:d.pembayar, total:Number(d.total), cara:d.cara,
+        peserta: d.cara==="Rata" ? (d.peserta||[]).map(x=>String(x).trim()).filter(Boolean).join(", ") : "",
+        oleh:saya, waktu:now, dibuat:FB.serverTimestamp()};
+      if(d.cara==="Per menu"){
+        tx.menu = d.menu.map(m=>({nama:m.nama, menu:String(m.menu||""), harga:Number(m.harga)}));
+        if(d.servis!=null){ tx.servis = Number(d.servis); tx.servisUnit = d.servisUnit==="rp" ? "rp" : "%"; }
+        if(d.pajak!=null){ tx.pajak = Number(d.pajak); tx.pajakUnit = d.pajakUnit==="rp" ? "rp" : "%"; }
+      }
+      FB.addDoc(FB.collection(db, "grup", GID, "transaksi"), tx).catch(gagal);
+    } else if(aksi==="transfer"){
+      FB.addDoc(FB.collection(db, "grup", GID, "transfer"), {tanggal:d.tanggal||hariIni(), dari:d.dari, ke:d.ke, jumlah:Number(d.jumlah), catatan:String(d.catatan||""), oleh:saya, waktu:now, dibuat:FB.serverTimestamp()}).catch(gagal);
+    } else if(aksi==="anggota"){
+      FB.updateDoc(ref, {anggota:FB.arrayUnion(String(d.nama).trim()), diubah:FB.serverTimestamp()}).catch(gagal);
+    } else if(aksi==="hapusAnggota"){
+      FB.updateDoc(ref, {anggota:D.anggota.filter(a=>a!==d.nama), diubah:FB.serverTimestamp()}).catch(gagal);
+    } else if(aksi==="hapusTransaksi"){
+      const t = D.transaksi.find(x=>x.id===d.id && x.baris===d.baris);
+      FB.addDoc(FB.collection(db, "grup", GID, "log"), {jenis:"Makan bersama", isi:`${t.tempat} · ${rp(t.total)} · dibayar ${t.pembayar} · ${fmtTgl(t.tanggal)}`, oleh:saya, waktu:now}).catch(gagal);
+      FB.deleteDoc(FB.doc(db, "grup", GID, "transaksi", t.doc)).catch(gagal);
+    } else if(aksi==="hapusTransfer"){
+      const t = D.transfer.find(x=>x.baris===d.baris);
+      FB.addDoc(FB.collection(db, "grup", GID, "log"), {jenis:"Pembayaran", isi:`${t.dari} → ${t.ke} · ${rp(t.jumlah)} · ${fmtTgl(t.tanggal)}`, oleh:saya, waktu:now}).catch(gagal);
+      FB.deleteDoc(FB.doc(db, "grup", GID, "transfer", t.doc)).catch(gagal);
+    } else throw new Error("Aksi tidak dikenal.");
+    return true;
+  }catch(e){ toast(e.message||String(e), true); return false; }
 }
 async function hapusAnggota(n){
   if(!confirm(`Hapus ${n} dari daftar anggota?`)) return;
   if(await kirim("hapusAnggota", {nama:n})) toast("Anggota dihapus ✓");
 }
 
-/* ---------- Cadangkan & pulihkan ---------- */
+/* ---------- Salinan data grup ---------- */
 async function cadangkan(){
-  const isi = JSON.stringify({aplikasi:"bayar-patungan", versi:1, dibuat:new Date().toISOString(), data:D, splitCepat:Q}, null, 2);
-  const nama = `cadangan-bayar-patungan-${hariIni()}.json`;
+  if(!G) return toast("Belum ada grup.", true);
+  const isi = JSON.stringify({aplikasi:"bayar-patungan", versi:2, grup:G.nama, kode:G.kode, dibuat:new Date().toISOString(), data:D}, null, 2);
+  const nama = `salinan-${String(G.nama).replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${hariIni()}.json`;
   try{
     if(isAplikasi()){
       const P = window.Capacitor.Plugins;
       const tulis = await P.Filesystem.writeFile({path:nama, data:isi, directory:"CACHE", encoding:"utf8"});
-      await P.Share.share({title:"Cadangan Bayar Patungan", files:[tulis.uri], dialogTitle:"Simpan cadangan ke…"});
-    } else {
-      unduh(URL.createObjectURL(new Blob([isi],{type:"application/json"})), nama);
-      toast("Cadangan diunduh ✓");
+      await P.Share.share({title:"Salinan data grup", files:[tulis.uri], dialogTitle:"Simpan salinan ke…"});
+    } else { unduh(URL.createObjectURL(new Blob([isi],{type:"application/json"})), nama); toast("Salinan diunduh ✓"); }
+  }catch(e){ if(!/cancel/i.test(e.message||"")) toast("Gagal membuat salinan: "+(e.message||e), true); }
+}
+
+/* ---------- Grup: buat, gabung, pindah, keluar, hapus ---------- */
+const HURUF = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function kodeAcak(){ const a = new Uint32Array(8); crypto.getRandomValues(a); const k = [...a].map(x=>HURUF[x%HURUF.length]).join(""); return k.slice(0,4)+"-"+k.slice(4); }
+function rapikanKode(v){ const k = String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,""); return k.length===8 ? k.slice(0,4)+"-"+k.slice(4) : null; }
+function tampilGrup(){
+  const g = bacaGrupLokal();
+  $("tutup-grup").style.display = GID ? "block" : "none";
+  $("g-daftar").innerHTML = g.daftar.length ? `<h2 style="margin:16px 0 0;font-size:17px">Grup saya</h2>` + g.daftar.map(x=>`
+    <div class="gitem ${x.gid===GID?"on":""}">
+      <div class="gn">${esc(x.nama)}<small>${esc(x.kode||"")}${x.saya?` · sebagai ${esc(x.saya)}`:""}</small></div>
+      ${x.gid===GID ? `<span class="small" style="color:var(--teal);font-weight:700">Aktif</span>` : `<button class="btn btn-teal btn-s" onclick="pindahGrup(${jsArg(x.gid)})">Buka</button>`}
+    </div>`).join("") + (GID ? `<div class="row2" style="margin-top:10px">
+      <button class="btn btn-ghost btn-s" onclick="keluarGrup()">🚪 Keluar dari grup aktif</button>
+      ${G && G.pembuat===uid ? `<button class="btn btn-red btn-s" onclick="hapusGrup()">🗑 Hapus grup aktif</button>` : `<span></span>`}
+    </div>` : "") : "";
+  $("layar-grup").style.display = "block";
+}
+function bukaGrup(){ status("g-status",""); tampilGrup(); }
+function tutupGrup(){ if(GID) $("layar-grup").style.display = "none"; }
+function pindahGrup(gid){ const g = bacaGrupLokal(); g.aktif = gid; simpanGrupLokal(g); $("layar-grup").style.display = "none"; langganan(gid); }
+function keluarLokal(gid){
+  const g = bacaGrupLokal(); g.daftar = g.daftar.filter(x=>x.gid!==gid); if(g.aktif===gid) g.aktif = g.daftar[0] ? g.daftar[0].gid : null; simpanGrupLokal(g);
+  if(GID===gid){ lepasSemua(); GID = null; G = null; bukaAktif(); }
+}
+async function buatGrup(){
+  const nama = $("g-namabaru").value.trim(), saya = $("g-saya").value.trim();
+  if(!nama || !saya) return status("g-status","err","Isi nama grup dan nama Anda.");
+  if(saya.includes(",")) return status("g-status","err","Nama tidak boleh memakai koma.");
+  if(!uid) return status("g-status","err","Belum terhubung ke server. Periksa internet.");
+  const btn = $("g-buat"); btn.disabled = true; status("g-status","wait","Membuat grup…");
+  try{
+    let kode = null;
+    for(let i=0;i<5 && !kode;i++){ const k = kodeAcak(); const c = await FB.getDoc(FB.doc(db,"kode",k)); if(!c.exists()) kode = k; }
+    if(!kode) throw new Error("Gagal membuat kode, coba lagi.");
+    const ref = FB.doc(FB.collection(db, "grup"));
+    await FB.setDoc(ref, {nama, kode, pembuat:uid, uids:[uid], anggota:[saya], dibuat:FB.serverTimestamp(), diubah:FB.serverTimestamp()});
+    await FB.setDoc(FB.doc(db,"kode",kode), {gid:ref.id});
+    const g = bacaGrupLokal(); g.daftar.push({gid:ref.id, nama, kode, saya}); g.aktif = ref.id; simpanGrupLokal(g);
+    $("g-namabaru").value = ""; $("g-saya").value = ""; status("g-status","");
+    $("layar-grup").style.display = "none"; langganan(ref.id);
+    toast(`Grup "${nama}" dibuat ✓ Bagikan kode ${kode} ke teman.`);
+  }catch(e){ status("g-status","err","Gagal membuat grup: "+(e.message||e)); }
+  finally{ btn.disabled = false; }
+}
+async function gabungGrup(){
+  const kode = rapikanKode($("g-kodegabung").value);
+  if(!kode) return status("g-status","err","Kode terdiri dari 8 huruf/angka, contoh KOPI-7Q4M.");
+  if(!uid) return status("g-status","err","Belum terhubung ke server. Periksa internet.");
+  const btn = $("g-gabung"); btn.disabled = true; status("g-status","wait","Mencari grup…");
+  try{
+    const c = await FB.getDoc(FB.doc(db,"kode",kode));
+    if(!c.exists()) throw new Error("Kode tidak ditemukan. Periksa lagi huruf dan angkanya.");
+    const gid = c.data().gid, ref = FB.doc(db,"grup",gid);
+    await FB.updateDoc(ref, {uids:FB.arrayUnion(uid)});
+    const snap = await FB.getDoc(ref), data = snap.data();
+    const g = bacaGrupLokal(); if(!g.daftar.some(x=>x.gid===gid)) g.daftar.push({gid, nama:data.nama, kode:data.kode}); g.aktif = gid; simpanGrupLokal(g);
+    $("g-kodegabung").value = ""; status("g-status","");
+    $("layar-grup").style.display = "none"; langganan(gid);
+    toast(`Bergabung ke "${data.nama}" ✓`);
+  }catch(e){ status("g-status","err", e.code==="permission-denied" ? "Tidak bisa bergabung ke grup ini." : (e.message||String(e))); }
+  finally{ btn.disabled = false; }
+}
+async function keluarGrup(){
+  if(!G || !GID) return;
+  if(!confirm(`Keluar dari grup "${G.nama}"?\n\nData grup tetap ada untuk anggota lain. Anda bisa bergabung lagi dengan kode ${G.kode}.`)) return;
+  const gid = GID;
+  try{ await FB.updateDoc(FB.doc(db,"grup",gid), {uids:FB.arrayRemove(uid)}); }catch(e){ return toast("Gagal keluar: "+(e.message||e), true); }
+  keluarLokal(gid); toast("Anda sudah keluar dari grup.");
+}
+async function hapusGrup(){
+  if(!G || !GID || G.pembuat!==uid) return;
+  if(!confirm(`Hapus grup "${G.nama}" beserta SEMUA catatannya untuk semua anggota?`)) return;
+  if(!confirm("Yakin? Penghapusan ini permanen dan tidak bisa dibatalkan.")) return;
+  const gid = GID, kode = G.kode; status("g-status","wait","Menghapus grup…");
+  try{
+    for(const k of ["transaksi","transfer","log"]){
+      const snap = await FB.getDocs(FB.collection(db,"grup",gid,k));
+      for(let i=0;i<snap.docs.length;i+=400){ const b = FB.writeBatch(db); snap.docs.slice(i,i+400).forEach(d=>b.delete(d.ref)); await b.commit(); }
     }
-  }catch(e){ if(!/cancel/i.test(e.message||"")) toast("Gagal membuat cadangan: "+(e.message||e), true); }
+    if(kode) await FB.deleteDoc(FB.doc(db,"kode",kode));
+    lepasSemua();
+    await FB.deleteDoc(FB.doc(db,"grup",gid));
+    status("g-status",""); keluarLokal(gid); toast("Grup dan semua datanya sudah dihapus.");
+  }catch(e){ status("g-status","err","Gagal menghapus grup: "+(e.message||e)); }
 }
-function pulihkan(inp){
-  const f = inp.files && inp.files[0]; inp.value = ""; if(!f) return;
-  const r = new FileReader();
-  r.onload = ()=>{
-    try{
-      const j = JSON.parse(r.result);
-      if(j.aplikasi!=="bayar-patungan" || !j.data || !Array.isArray(j.data.anggota)) throw new Error("File ini bukan cadangan Bayar Patungan.");
-      const d = j.data;
-      if(!confirm(`Pulihkan cadangan tanggal ${fmtTgl(String(j.dibuat||"").slice(0,10))}?\n\nIsinya ${d.anggota.length} anggota, ${(d.transaksi||[]).length} catatan, dan ${(d.transfer||[]).length} pembayaran. Data di HP ini sekarang akan DIGANTI.`)) return;
-      D = Object.assign(KOSONG(), d); simpanLokal();
-      if(j.splitCepat && Array.isArray(j.splitCepat.nama)){ Q = j.splitCepat; qSimpan(); qRender(); }
-      render(); toast("Data berhasil dipulihkan ✓");
-    }catch(e){ toast(e.message||"File cadangan rusak.", true); }
-  };
-  r.readAsText(f);
+async function bagikanKode(){
+  if(!G) return;
+  const t = `Ayo gabung grup patungan "${G.nama}" di aplikasi Split Bill: Bayar Patungan.\nKode grup: ${G.kode}`;
+  try{
+    if(isAplikasi()) return await window.Capacitor.Plugins.Share.share({title:"Kode grup", text:t, dialogTitle:"Bagikan kode grup"});
+    if(navigator.share) return await navigator.share({text:t});
+    await navigator.clipboard.writeText(t); toast("Kode disalin ✓ Tinggal tempel ke teman.");
+  }catch(e){ if(e && e.name!=="AbortError" && !/cancel/i.test(e.message||"")){ try{ await navigator.clipboard.writeText(t); toast("Kode disalin ✓"); }catch(x){ toast("Kode grup: "+G.kode); } } }
 }
-function hapusSemua(){
-  if(!confirm("Hapus SEMUA anggota, catatan, dan pembayaran di HP ini?")) return;
-  if(!confirm("Yakin? Data yang dihapus tidak bisa dikembalikan, kecuali Anda punya file cadangan.")) return;
-  D = KOSONG(); simpanLokal(); render(); toast("Semua data dihapus.");
+function tanyaSaya(){
+  if(!G || $("layar-saya").style.display==="flex") return;
+  $("saya-pilih").innerHTML = (G.anggota||[]).map(n=>`<span class="chip" onclick="pilihSaya(${jsArg(n)})">${esc(n)}</span>`).join("") || `<span class="small">Belum ada nama di grup ini.</span>`;
+  $("layar-saya").style.display = "flex";
 }
+function pilihSaya(n){
+  const g = bacaGrupLokal(), it = g.daftar.find(x=>x.gid===GID); if(it){ it.saya = n; simpanGrupLokal(g); }
+  bawaanGid = null; $("layar-saya").style.display = "none"; render(); toast(`Halo, ${n} 👋`);
+}
+async function sayaBaru(){
+  const n = $("saya-baru").value.trim(); if(!n) return;
+  if(!(D.anggota||[]).some(a=>a.toLowerCase()===n.toLowerCase())){ if(!(await kirim("anggota", {nama:n}))) return; }
+  $("saya-baru").value = ""; pilihSaya((D.anggota||[]).find(a=>a.toLowerCase()===n.toLowerCase()) || n);
+}
+window.addEventListener("online", ()=>olah()); window.addEventListener("offline", ()=>olah());
 
 /* ---------- Foto struk + Gemini ---------- */
 let itemsStruk = null, fotoB64 = null;
