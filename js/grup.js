@@ -40,7 +40,7 @@ async function buatGrup(){
   const nama = $("g-namabaru").value.trim(), saya = $("g-saya").value.trim();
   if(!nama || !saya) return status("g-status","err","Isi nama grup dan nama Anda.");
   if(saya.includes(",")) return status("g-status","err","Nama tidak boleh memakai koma.");
-  if(!uid) return status("g-status","err","Masuk dengan Google dulu.");
+  if(!uid) return status("g-status","err", LOGIN_GOOGLE ? "Masuk dengan Google dulu." : "Belum terhubung ke server. Periksa internet.");
   const btn = $("g-buat"); btn.disabled = true; status("g-status","wait","Membuat grup…");
   try{
     let kode = null;
@@ -59,7 +59,7 @@ async function buatGrup(){
 async function gabungGrup(){
   const kode = rapikanKode($("g-kodegabung").value);
   if(!kode) return status("g-status","err","Kode terdiri dari 8 huruf/angka, contoh KOPI-7Q4M.");
-  if(!uid) return status("g-status","err","Masuk dengan Google dulu.");
+  if(!uid) return status("g-status","err", LOGIN_GOOGLE ? "Masuk dengan Google dulu." : "Belum terhubung ke server. Periksa internet.");
   const btn = $("g-gabung"); btn.disabled = true; status("g-status","wait","Mencari grup…");
   try{
     const c = await FB.getDoc(FB.doc(db,"kode",kode));
@@ -78,9 +78,12 @@ async function keluarGrup(){
   if(!G || !GID) return;
   if(!confirm(`Keluar dari grup "${G.nama}"?\n\nData grup tetap ada untuk anggota lain. Anda bisa bergabung lagi dengan kode ${G.kode}.`)) return;
   const gid = GID;
-  const ubah = {uids:FB.arrayRemove(uid), ["saya."+uid]:FB.deleteField()};
-  const lain = (G.uids||[]).filter(u=>u!==uid);
-  if(G.pembuat===uid && lain.length) ubah.pembuat = lain[0];   // hak hapus grup pindah ke anggota lain
+  const ubah = {uids:FB.arrayRemove(uid)};
+  if(LOGIN_GOOGLE){
+    ubah["saya."+uid] = FB.deleteField();
+    const lain = (G.uids||[]).filter(u=>u!==uid);
+    if(G.pembuat===uid && lain.length) ubah.pembuat = lain[0];   // hak hapus grup pindah ke anggota lain
+  }
   try{ await FB.updateDoc(FB.doc(db,"grup",gid), ubah); }catch(e){ return toast("Gagal keluar: "+(e.message||e), true); }
   keluarLokal(gid); toast("Anda sudah keluar dari grup.");
 }
@@ -120,7 +123,7 @@ function tanyaSaya(){
 }
 function pilihSaya(n){
   const g = bacaGrupLokal(), it = g.daftar.find(x=>x.gid===GID); if(it){ it.saya = n; simpanGrupLokal(g); }
-  if(GID && uid) FB.updateDoc(FB.doc(db,"grup",GID), {["saya."+uid]:n}).catch(()=>{});
+  if(LOGIN_GOOGLE && GID && uid) FB.updateDoc(FB.doc(db,"grup",GID), {["saya."+uid]:n}).catch(()=>{});
   bawaanGid = null; $("layar-saya").style.display = "none"; render(); toast(`Halo, ${n} 👋`);
 }
 async function sayaBaru(){

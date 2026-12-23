@@ -1,10 +1,15 @@
 /* ---------- Akun Google ----------
+   SAKLAR: LOGIN_GOOGLE = false → Grup patungan memakai ID anonim seperti versi lama
+   (tanpa akun). Ubah ke true setelah Web client ID diisi dan firestore-google.rules
+   dipublikasikan di Firebase.
    Split cepat bisa dipakai tanpa akun. Grup patungan wajib masuk dengan Google,
    supaya daftar grup ikut akun (tidak hilang saat ganti HP atau pasang ulang).
    Di aplikasi Android, login memakai plugin SocialLogin (Credential Manager),
    lalu token Google diteruskan ke Firebase. Di website memakai jendela popup. */
 const GOOGLE_WEB_CLIENT_ID = "";   // Web client ID dari Firebase → Authentication → Google → Web SDK configuration
+const LOGIN_GOOGLE = false;
 let AUTH = null, AKUN = null;
+document.body.classList.toggle("pakai-google", LOGIN_GOOGLE);
 
 const sedangDiAplikasi = ()=>!!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const pluginLogin = ()=>window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SocialLogin;
@@ -58,6 +63,12 @@ async function masukGoogle(){
 
 // Dipanggil saat status login berubah (lihat muat() di data.js)
 async function gantiAkun(u){
+  if(!LOGIN_GOOGLE){
+    // Mode tanpa akun: setiap HP memakai ID anonim
+    if(u){ if(uid!==u.uid){ uid = u.uid; bukaAktif(); } }
+    else FB.signInAnonymously(AUTH).catch(()=>{ $("sub").textContent = "Tidak terhubung"; status("g-status","err","Butuh koneksi internet untuk membuat atau membuka grup. Split cepat tetap bisa dipakai."); if(!BEBAS && !GID) tampilGrup(); });
+    return;
+  }
   if(adaGoogle(u)){
     if(uid===u.uid) return;
     await setelahMasuk(u);
@@ -103,10 +114,11 @@ async function sinkronGrup(){
 }
 
 function tampilAkun(){
-  const masuk = !!AKUN;
+  const masuk = LOGIN_GOOGLE ? !!AKUN : true;
   $("g-masuk").style.display = masuk ? "none" : "block";
   $("g-isi").style.display = masuk ? "block" : "none";
-  if(!masuk){ $("g-akun").innerHTML = ""; return; }
+  $("g-akun").style.display = LOGIN_GOOGLE && AKUN ? "flex" : "none";
+  if(!AKUN){ $("g-akun").innerHTML = ""; return; }
   const nama = AKUN.displayName || (AKUN.email||"Akun Google").split("@")[0];
   $("g-akun").innerHTML = `<span class="akun-inisial">${esc(nama.charAt(0).toUpperCase())}</span>
     <span class="akun-info"><b>${esc(nama)}</b><small>${esc(AKUN.email||"")}</small></span>

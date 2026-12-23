@@ -283,6 +283,12 @@ body.mode-cepat #p-cepat .label-awal{margin-top:0}
 header{padding-top:calc(22px + env(safe-area-inset-top))}
 .layar{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 
+/* ===== Saklar login Google (lihat js/akun.js) ===== */
+.hanya-google{display:none}
+body.pakai-google .hanya-google{display:inline}
+body.pakai-google button.hanya-google{display:block}
+body.pakai-google .tanpa-google{display:none}
+
 /* ===== Utilitas jarak (ditaruh paling akhir supaya menang) ===== */
 .rapat{margin:0}
 .mt-4{margin-top:4px} .mt-6{margin-top:6px} .mt-8{margin-top:8px} .mt-10{margin-top:10px} .mt-12{margin-top:12px}

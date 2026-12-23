@@ -13,7 +13,7 @@ async function muat(){
 }
 function bukaAktif(){
   const g = bacaGrupLokal();
-  if(!uid){ G = null; GID = null; D = KOSONG(); render(); $("grup-nama").textContent = "Pilih grup"; $("sub").textContent = BEBAS ? "Tanpa grup, tanpa internet" : "Belum masuk akun"; aturMode(); if(!BEBAS) tampilGrup(); return; }
+  if(!uid){ G = null; GID = null; D = KOSONG(); render(); $("grup-nama").textContent = "Pilih grup"; $("sub").textContent = BEBAS ? "Tanpa grup, tanpa internet" : (LOGIN_GOOGLE ? "Belum masuk akun" : "Menghubungkan…"); aturMode(); if(!BEBAS) tampilGrup(); return; }
   if(g.aktif && g.daftar.some(x=>x.gid===g.aktif)) langganan(g.aktif);
   else { G = null; GID = null; D = KOSONG(); render(); if(!BEBAS) tampilGrup(); else $("sub").textContent = "Split cepat · tanpa grup"; }
 }

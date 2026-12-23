@@ -2,9 +2,9 @@
 
 Aplikasi Android untuk mencatat patungan makan atau jalan bareng: utang per pasangan (dua arah saling dikurangi), catat bagi rata atau per menu, pelunasan, riwayat, dan Split cepat dengan hasil berupa gambar.
 
-**V.0.2:** Split cepat bisa dipakai tanpa akun dan hanya tersimpan di HP. Grup patungan wajib masuk dengan Google (Firebase Authentication); daftar grup ikut akun, jadi tidak hilang saat ganti HP. Di aplikasi Android, login memakai plugin `@capgo/capacitor-social-login` (Credential Manager) lalu tokennya diteruskan ke Firebase; di website memakai popup Google. Data grup tersimpan di Cloud Firestore (wilayah Jakarta). Aturan keamanan database ada di `firestore.rules`. Pengguna versi sebelumnya (ID anonim) otomatis tersambung ke akun Google saat pertama kali masuk, sehingga keanggotaan grupnya tetap.
+**V.0.2:** Split cepat bisa dipakai tanpa akun dan hanya tersimpan di HP; kalau belum punya grup, Split cepat tampil sendiri tanpa menu lain. Grup patungan memakai ID anonim per HP (tanpa daftar akun) dan datanya tersimpan di Cloud Firestore (wilayah Jakarta), dengan aturan keamanan di `firestore.rules`.
 
-Pengaturan yang dibutuhkan di Firebase: provider Google aktif, domain `haikalong.github.io` diizinkan, aplikasi Android `com.haikalong.bayarpatungan` terdaftar dengan SHA-1 kunci upload (dan kunci penandatanganan Play setelah upload pertama), serta Web client ID diisi di `js/akun.js` (`GOOGLE_WEB_CLIENT_ID`).
+**Login Google (siap, belum dinyalakan):** kodenya ada di `js/akun.js` dengan saklar `LOGIN_GOOGLE = false`. Untuk menyalakannya: aktifkan provider Google di Firebase, izinkan domain `haikalong.github.io`, daftarkan aplikasi Android `com.haikalong.bayarpatungan` dengan SHA-1 kunci upload (dan kunci Play setelah upload pertama), isi `GOOGLE_WEB_CLIENT_ID`, publikasikan `firestore-google.rules`, lalu ubah saklar ke `true`. Pengguna lama (ID anonim) otomatis tersambung ke akun Google saat pertama kali masuk.
 
 Rilis bertag dibuat lewat Actions → Bangun aplikasi Android → Run workflow → isi `rilis` (misalnya `V.0.2`).
 
@@ -20,6 +20,7 @@ Rilis bertag dibuat lewat Actions → Bangun aplikasi Android → Run workflow �
 Karena komponen dimuat dengan `fetch`, aplikasi harus dibuka lewat server (GitHub Pages, aplikasi Android, atau `npx serve` di laptop), tidak bisa dengan klik ganda `index.html`.
 - `vendor/firebase.mjs`: Firebase JS SDK (app, auth, firestore) yang sudah dibundel, supaya aplikasi tidak bergantung pada CDN.
 - `hapus-akun.html`: petunjuk hapus akun (dibutuhkan Google Play).
+- `firestore-google.rules`: aturan database untuk mode login Google (belum dipakai).
 - `firestore.rules`: aturan keamanan database (ditempel manual di Firebase console → Firestore → Rules).
 - `android-app/`: pengaturan Capacitor yang membungkus `index.html` menjadi aplikasi Android (`com.haikalong.bayarpatungan`).
 - `.github/workflows/build.yml`: membangun aplikasi otomatis setiap ada perubahan. Hasilnya di halaman Releases:
