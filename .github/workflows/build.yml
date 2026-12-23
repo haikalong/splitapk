@@ -111,6 +111,6 @@ jobs:
           if [ -n "$RILIS" ]; then
             gh release view "$RILIS" >/dev/null 2>&1 && { echo "Tag $RILIS sudah ada"; exit 1; }
             gh release create "$RILIS" --target "$GITHUB_SHA" --title "Split Bill $RILIS" \
-              --notes "Split Bill: Bayar Patungan $RILIS (versionName $NAMA_VERSI, versionCode ${{ github.run_number }}). Split cepat tanpa akun; Grup patungan masuk dengan Google. BayarPatungan.aab untuk Play Console, BayarPatungan.apk untuk dipasang langsung."
+              --notes "Split Bill: Bayar Patungan $RILIS (versionName $NAMA_VERSI, versionCode ${{ github.run_number }}). Lihat README untuk daftar perubahan. BayarPatungan.aab untuk Play Console, BayarPatungan.apk untuk dipasang langsung."
             for f in *.apk *.aab; do [ -f "$f" ] && gh release upload "$RILIS" "$f"; done
           fi
