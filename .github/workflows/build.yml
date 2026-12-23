@@ -64,6 +64,12 @@ jobs:
           sed -i "s/versionName \"[^\"]*\"/versionName \"$NAMA_VERSI\"/" android/app/build.gradle
           # Plugin login Google butuh Android 8.0 (API 26) ke atas
           sed -i -E "s/minSdkVersion = (1[0-9]|2[0-5])\b/minSdkVersion = 26/" android/variables.gradle
+          # Tema terang (bukan ikut mode gelap HP) dan latar mint di belakang bilah status/navigasi
+          STYLES=android/app/src/main/res/values/styles.xml
+          sed -i "s/Theme.AppCompat.DayNight.NoActionBar/Theme.AppCompat.Light.NoActionBar/g" $STYLES
+          sed -i 's#<item name="android:background">@null</item>#<item name="android:background">@null</item><item name="android:windowBackground">@color/latar_aplikasi</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item>#' $STYLES
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="latar_aplikasi">#EEF6F2</color></resources>\n' > android/app/src/main/res/values/warna_latar.xml
+          grep -n "AppTheme.NoActionBar\"" -A6 $STYLES || true
           grep -n "versionCode\|versionName\|targetSdk" android/app/build.gradle android/variables.gradle || true
 
       - name: Bangun versi uji (tanpa kunci rilis)

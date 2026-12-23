@@ -280,7 +280,11 @@ body.mode-cepat .info-grup{display:none}
 body.mode-cepat #p-cepat .label-awal{margin-top:0}
 
 /* ===== Batas aman layar HP (status bar, tombol back/home) ===== */
+/* Aplikasi digambar sampai ke belakang bilah status dan bilah navigasi (transparan),
+   jadi isi diberi jarak sebesar tinggi bilah tersebut. */
 header{padding-top:calc(22px + env(safe-area-inset-top))}
+main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+body.mode-cepat main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .layar{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 
 /* ===== Saklar login Google (lihat js/akun.js) ===== */
