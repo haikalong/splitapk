@@ -13,13 +13,13 @@ async function muat(){
 }
 function bukaAktif(){
   const g = bacaGrupLokal();
-  if(!uid){ G = null; GID = null; D = KOSONG(); render(); $("grup-nama").textContent = "Pilih grup"; $("sub").textContent = BEBAS ? "Split cepat · tanpa grup" : "Belum masuk akun"; if(!BEBAS) tampilGrup(); return; }
+  if(!uid){ G = null; GID = null; D = KOSONG(); render(); $("grup-nama").textContent = "Pilih grup"; $("sub").textContent = BEBAS ? "Tanpa grup, tanpa internet" : "Belum masuk akun"; aturMode(); if(!BEBAS) tampilGrup(); return; }
   if(g.aktif && g.daftar.some(x=>x.gid===g.aktif)) langganan(g.aktif);
   else { G = null; GID = null; D = KOSONG(); render(); if(!BEBAS) tampilGrup(); else $("sub").textContent = "Split cepat · tanpa grup"; }
 }
 function lepasSemua(){ lepas.forEach(f=>{ try{ f(); }catch(e){} }); lepas = []; }
 function langganan(gid){
-  lepasSemua(); GID = gid; G = null; mentah = {transaksi:[], transfer:[], log:[]}; D = KOSONG();
+  lepasSemua(); GID = gid; aturMode(); G = null; mentah = {transaksi:[], transfer:[], log:[]}; D = KOSONG();
   const info = grupSaya();
   $("grup-nama").textContent = info.nama || "Grup"; $("sub").textContent = "Memuat data grup…"; render();
   const ref = FB.doc(db, "grup", gid);

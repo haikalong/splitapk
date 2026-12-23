@@ -69,11 +69,13 @@ async function gantiAkun(u){
 }
 async function setelahMasuk(u){
   if(uid===u.uid && AKUN) return;
+  const diKelola = $("layar-grup").style.display==="block" && $("g-kelola").style.display==="block";
   uid = u.uid; AKUN = u; tampilAkun();
   $("sub").textContent = "Memuat grup…";
   await sinkronGrup();
   tampilAkun(); bukaAktif();
-  if($("layar-grup").style.display==="block" && $("g-kelola").style.display==="block" && !GID) tampilGrup("kelola");
+  // Login dari halaman Grup patungan: tetap di sana supaya bisa langsung buat atau gabung grup
+  if(diKelola && !GID) tampilGrup("kelola");
 }
 
 // Daftar grup diambil dari server (grup yang mencantumkan akun ini sebagai anggota)

@@ -3,7 +3,7 @@
   "appName": "Split Bill",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#00796B",
+    "backgroundColor": "#EEF6F2",
     "allowMixedContent": false
   },
   "plugins": {
@@ -15,6 +15,10 @@
         "twitter": false
       },
       "logLevel": 1
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "LIGHT"
     }
   }
 }

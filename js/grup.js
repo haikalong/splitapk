@@ -25,9 +25,12 @@ function lihatKelola(){ tampilGrup("kelola"); $("layar-grup").scrollTo(0,0); }
 function kembaliGrup(){ if(GID) tutupGrup(); else tampilGrup("awal"); }
 function mulaiCepat(){
   BEBAS = true; $("layar-grup").style.display = "none";
-  if(!GID){ $("grup-nama").textContent = "Pilih grup"; $("sub").textContent = "Split cepat · tanpa grup"; }
-  buka("cepat");
+  if(!GID){ $("grup-nama").textContent = "Pilih grup"; $("sub").textContent = "Tanpa grup, tanpa internet"; }
+  aturMode(); buka("cepat");
 }
+// Tanpa grup, Split cepat berdiri sendiri: menu lain disembunyikan
+function aturMode(){ document.body.classList.toggle("mode-cepat", BEBAS && !GID); }
+function keAwal(){ BEBAS = false; aturMode(); status("g-status",""); tampilGrup("awal"); }
 function pindahGrup(gid){ const g = bacaGrupLokal(); g.aktif = gid; simpanGrupLokal(g); $("layar-grup").style.display = "none"; langganan(gid); }
 function keluarLokal(gid){
   const g = bacaGrupLokal(); g.daftar = g.daftar.filter(x=>x.gid!==gid); if(g.aktif===gid) g.aktif = g.daftar[0] ? g.daftar[0].gid : null; simpanGrupLokal(g);
