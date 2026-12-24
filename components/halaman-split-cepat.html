@@ -1,8 +1,9 @@
 <!-- SPLIT CEPAT -->
 <div class="page" id="p-cepat">
+  <div class="rc-atas"><button class="link" id="rc-tautan" onclick="rcBuka()">Riwayat split cepat ›</button></div>
   <section>
     <h2 class="info-grup"><span class="dot dot-biru"></span>Split cepat</h2>
-    <div class="note info-grup">Untuk jalan dengan orang di luar grup. Tidak tersimpan ke riwayat dan tidak memengaruhi utang grup.</div>
+    <div class="note info-grup">Untuk jalan dengan orang di luar grup. Tidak masuk ke catatan grup dan tidak memengaruhi utang grup; riwayatnya tersimpan di HP ini saja.</div>
     <label class="label-awal">Siapa saja?</label>
     <div class="chips" id="q-nama"></div>
     <div class="addm"><input id="q-namabaru" placeholder="Ketik nama, lalu Tambah" onkeydown="if(event.key==='Enter')qTambahNama()"><button class="btn btn-teal" onclick="qTambahNama()">Tambah</button></div>
@@ -48,6 +49,7 @@
       <button class="btn btn-ghost" onclick="qSimpanGambar()">Simpan gambar</button>
       <button class="btn btn-ghost" onclick="qBagikan()">📤 Bagikan teks</button>
     </div>
+    <button class="btn btn-ghost btn-penuh mt-10" onclick="rcSimpan()">Simpan ke riwayat</button>
     <button class="link link-tengah mt-10" onclick="qBaru()">Mulai split baru</button>
   </section>
 </div>

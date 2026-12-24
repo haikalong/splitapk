@@ -5,7 +5,7 @@ function qData(){
   const total = Q.struk.reduce((s,x)=>s+(x.total||0),0);
   const banyak = Q.struk.length > 1;
   const judul = banyak ? "Split bill" : namaStruk(Q.struk[0],0);
-  const sub = `${fmtTgl(hariIni())}${banyak?` · ${Q.struk.length} struk`:""}`;
+  const sub = `${fmtTgl(Q.tgl||hariIni())}${banyak?` · ${Q.struk.length} struk`:""}`;
   const orang = Q.nama.map((n,ix)=>{
     const baris = [];
     Q.struk.forEach((st,i)=>{
@@ -109,6 +109,7 @@ function qSiap(){
 }
 async function qBagikanGambar(){
   if(!qSiap()) return;
+  rcSimpan(true);
   try{
     const g = await qFileGambar();
     if(isAplikasi()) return await bagikanDiAplikasi(g.url, g.file.name);
@@ -118,6 +119,7 @@ async function qBagikanGambar(){
 }
 async function qSimpanGambar(){
   if(!qSiap()) return;
+  rcSimpan(true);
   try{
     const g = await qFileGambar();
     if(isAplikasi()){ toast("Pilih tujuan penyimpanan, misalnya Galeri atau Drive."); return await bagikanDiAplikasi(g.url, g.file.name); }

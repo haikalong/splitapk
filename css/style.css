@@ -287,6 +287,20 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 body.mode-cepat main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 .layar{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 
+/* ===== Riwayat split cepat ===== */
+.rc-atas{display:flex;justify-content:flex-end;margin:-4px 2px 8px}
+.rc-atas .link{text-decoration:none;font-weight:700;font-size:14px}
+.rc-kepala{display:flex;justify-content:space-between;align-items:center}
+.rc-kepala h2{margin:0}
+.rc-kepala .link{text-decoration:none;font-weight:700}
+.rc-item{border:1px solid #E3EBE7;border-radius:16px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.rc-baris{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rc-baris b{white-space:nowrap;color:var(--teal-d)}
+.rc-judul{font-weight:700;min-width:0}
+.rc-judul small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.rc-aksi{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rc-hapus{color:var(--red);border-color:#F3C9C9}
+
 /* ===== Saklar login Google (lihat js/akun.js) ===== */
 .hanya-google{display:none}
 body.pakai-google .hanya-google{display:inline}

@@ -1,7 +1,7 @@
 /* Pemuat: memasang komponen HTML dari folder components/, lalu menjalankan
    skrip di folder js/ satu per satu sesuai urutan. Skrip baru boleh berjalan
    setelah semua komponen terpasang, karena skrip langsung memakai elemennya. */
-const SKRIP = ["inti", "akun", "data", "hitung", "tampilan", "catat", "biaya", "simpan", "cadangan", "grup", "pelunasan", "struk-ai", "split-cepat", "kartu", "hasil", "mulai"];
+const SKRIP = ["inti", "akun", "data", "hitung", "tampilan", "catat", "biaya", "simpan", "cadangan", "grup", "pelunasan", "struk-ai", "split-cepat", "kartu", "riwayat-cepat", "hasil", "mulai"];
 
 async function pasangKomponen(){
   const slot = [...document.querySelectorAll("[data-komponen]")];

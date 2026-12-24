@@ -8,7 +8,7 @@ function tampilGrup(mode){
   const kelola = mode==="kelola" || (mode!=="awal" && !!GID);
   $("g-awal").style.display = kelola ? "none" : "flex";
   $("g-kelola").style.display = kelola ? "block" : "none";
-  tampilAkun();
+  tampilAkun(); rcHitung();
   $("g-daftar").innerHTML = g.daftar.length ? `<h2 class="judul-daftar">Grup saya</h2>` + g.daftar.map(x=>`
     <div class="gitem ${x.gid===GID?"on":""}">
       <div class="gn">${esc(x.nama)}<small>${esc(x.kode||"")}${x.saya?` · sebagai ${esc(x.saya)}`:""}</small></div>

@@ -5,7 +5,7 @@ let Q = {nama:[], struk:[strukBaru([])], aktif:0}, qFoto = null;
 try{
   const sv = JSON.parse(localStorage.getItem(Q_KEY)||"null");
   if(sv && Array.isArray(sv.nama)){
-    if(Array.isArray(sv.struk) && sv.struk.length) Q = {nama:sv.nama, struk:sv.struk, aktif:Math.min(sv.aktif||0, sv.struk.length-1)};
+    if(Array.isArray(sv.struk) && sv.struk.length) Q = {id:sv.id, tgl:sv.tgl, nama:sv.nama, struk:sv.struk, aktif:Math.min(sv.aktif||0, sv.struk.length-1)};
     else Q = {nama:sv.nama, struk:[{ket:sv.ket||"", total:sv.total||0, pembayar:sv.pembayar||"", cara:sv.cara||"Rata", peserta:sv.peserta||[], items:sv.items||[]}], aktif:0}; // data versi lama
   }
 }catch(e){}
@@ -164,12 +164,17 @@ async function qBagikan(){
   const T = qTotal();
   if(T.masalah.length) return toast("Lengkapi dulu: " + T.masalah[0], true);
   const t = qTeks();
+  rcSimpan(true);
   try{
     if(navigator.share){ await navigator.share({text:t}); return; }
     await navigator.clipboard.writeText(t); toast("Hasil disalin ✓ Tinggal tempel.");
   }catch(e){ if(e && e.name!=="AbortError"){ try{ await navigator.clipboard.writeText(t); toast("Hasil disalin ✓"); }catch(x){ toast("Tidak bisa membagikan dari browser ini.", true); } } }
 }
 function qBaru(){
-  if((Q.nama.length || Q.struk.some(s=>s.total||s.items.length)) && !confirm("Mulai split baru? Semua nama dan struk akan dihapus dari HP ini.")) return;
-  Q = {nama:[], struk:[strukBaru([])], aktif:0}; qResetFoto(); qRender();
+  const ada = Q.nama.length || Q.struk.some(s=>s.total||s.items.length);
+  if(ada){
+    if(rcLengkap()){ if(!confirm("Mulai split baru? Split ini disimpan dulu ke riwayat.")) return; rcSimpan(true); }
+    else if(!confirm("Mulai split baru? Split ini belum lengkap, jadi tidak masuk riwayat dan akan dihapus.")) return;
+  }
+  Q = {id:rcId(), tgl:hariIni(), nama:[], struk:[strukBaru([])], aktif:0}; qResetFoto(); qRender();
 }

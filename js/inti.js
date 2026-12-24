@@ -28,7 +28,8 @@ const isSaldoAwal = t => /^saldo awal/i.test(t.tempat||"");
 function toast(msg, err){ const t=$("toast"); t.textContent=msg; t.className="toast"+(err?" err":""); t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none", err?8000:3500); }
 
 function buka(p){
-  if(!GID && p!=="cepat"){ tampilGrup(); return; }
+  if(!GID && p!=="cepat" && p!=="riwayat-cepat"){ tampilGrup(); return; }
+  if(p==="riwayat-cepat") rcRender();
   document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on", e.id==="p-"+p));
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.p===p));
   window.scrollTo(0,0);

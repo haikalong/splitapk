@@ -1,4 +1,4 @@
 /* ---------- Mulai aplikasi (dijalankan paling akhir) ---------- */
-qRender();
+qRender(); rcHitung();
 $("m-tgl").value = hariIni(); $("t-tgl").value = hariIni();
 muat();
