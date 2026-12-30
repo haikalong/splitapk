@@ -1,7 +1,9 @@
 /* ---------- Form makan ---------- */
+let mKetik = null;   // total yang diketik sendiri; null = ikut jumlah harga menu
+function mPakaiMenu(){ mKetik = null; preview(); }
 function setCara(c){
   cara = c;
-  if(c==="Rata"){ $("m-tot").readOnly = false; $("m-tot").classList.remove("auto"); }
+  if(c==="Rata" && mKetik>0) $("m-tot").value = mKetik;
   $("seg-rata").classList.toggle("on", c==="Rata"); $("seg-menu").classList.toggle("on", c!=="Rata");
   $("box-rata").style.display = c==="Rata"?"block":"none"; $("box-menu").style.display = c==="Rata"?"none":"block";
   preview();
@@ -30,14 +32,12 @@ function bacaMenu(){
 }
 function preview(){
   if(!D) return;
-  // Servis/pajak diisi manual: total struk dihitung otomatis dan kolom total dikunci
-  let biaya = null;
-  if(cara!=="Rata" && (persen($("m-servis").value)!==null || persen($("m-pajak").value)!==null)){
-    const subAll = itemsStruk ? itemsStruk.reduce((t,it)=>t+(Number(it.harga)||0),0) : bacaMenu().reduce((t,r)=>t+r.harga,0);
-    biaya = hitungBiaya(subAll, 0, opsiForm());
-    $("m-tot").value = biaya.total || ""; $("m-tot").readOnly = true; $("m-tot").classList.add("auto");
-  } else { $("m-tot").readOnly = false; $("m-tot").classList.remove("auto"); }
-  const tot = Number($("m-tot").value)||0, byr = $("m-byr").value;
+  let biaya = null, tot = Number($("m-tot").value)||0;
+  const sub = itemsStruk ? itemsStruk.reduce((t,it)=>t+(Number(it.harga)||0),0) : bacaMenu().reduce((t,r)=>t+r.harga,0);
+  const t = totalPerMenu(sub, mKetik, opsiForm());
+  tampilTotal("m-tot", cara!=="Rata", sub, t, "mPakaiMenu()");
+  if(cara!=="Rata"){ biaya = t.b; tot = t.total; }
+  const byr = $("m-byr").value;
   let html = "";
   if(cara==="Rata"){
     const p = [...document.querySelectorAll("#m-peserta .chip.on")].map(e=>e.dataset.n);
@@ -55,23 +55,29 @@ function preview(){
       rows.forEach(r=>by[r.nama]=(by[r.nama]||0)+r.harga*f);
       html = Object.entries(by).map(([n,v])=>`<div><span>${esc(n)}${n===byr?" (yang bayar)":""}</span><b>${rp(v)}</b></div>`).join("");
       if(!belum && tot>0){
-        const b = biaya || hitungBiaya(sum, tot);
-        const rin = rincianBiaya(sum, b);
+        const rin = rincianBiaya(sum, biaya);
         if(rin.length>1) html += `<div class="rincian-biaya">${rin.map(x=>`<div class="small"><span>${esc(x.ket)}</span><span>${rp(x.jml)}</span></div>`).join("")}<div class="small tebal"><span>Total</span><span>${rp(tot)}</span></div></div>`;
       }
-      if(tot>0 && f<1) html += `<span class="warn">Total struk lebih kecil dari jumlah harga menu. Periksa lagi.</span>`;
+      if(tot>0 && sub-tot>=1) html += `<span class="warn">Total struk lebih kecil dari jumlah harga menu. Periksa lagi.</span>`;
       if(belum) html = `<span class="warn">${belum} menu belum dipilih siapa yang makan.</span>` + html;
     }
   }
-  $("m-prev").innerHTML = tot>0 ? `<div class="prev-judul"><span>Bagian masing-masing</span></div>`+html : `<span class="small">Isi total struk untuk melihat bagian masing-masing.</span>`;
+  $("m-prev").innerHTML = tot>0 ? `<div class="prev-judul"><span>Bagian masing-masing</span></div>`+html : `<span class="small">${cara==="Rata" ? "Isi total struk" : "Isi menu dan harganya"} untuk melihat bagian masing-masing.</span>`;
 }
-["m-tot","m-byr"].forEach(id=>document.addEventListener("input", e=>{ if(e.target.id===id) preview(); }));
+document.addEventListener("input", e=>{
+  if(e.target.id==="m-tot"){ mKetik = Number(e.target.value) || null; preview(); }
+  else if(e.target.id==="m-byr") preview();
+});
+$("m-tot").addEventListener("blur", preview);   // kolom yang dikosongkan kembali diisi otomatis
 
+
+const mTotal = ()=>totalPerMenu(itemsStruk ? itemsStruk.reduce((t,it)=>t+(Number(it.harga)||0),0) : bacaMenu().reduce((t,r)=>t+r.harga,0), mKetik, opsiForm()).total;
 
 /* Simpan catatan makan */
 async function kirimMakan(){
-  const data = {tanggal:$("m-tgl").value, tempat:$("m-tmp").value.trim(), pembayar:$("m-byr").value, total:Number($("m-tot").value), cara};
-  if(!data.tanggal||!data.tempat||!(data.total>0)) return toast("Isi tanggal, tempat, dan total.", true);
+  preview();
+  const data = {tanggal:$("m-tgl").value, tempat:$("m-tmp").value.trim(), pembayar:$("m-byr").value, total: cara==="Rata" ? Number($("m-tot").value) : mTotal(), cara};
+  if(!data.tanggal||!data.tempat||!(data.total>0)) return toast(cara==="Rata" ? "Isi tanggal, tempat, dan total." : "Isi tanggal, tempat, dan harga menu.", true);
   if(cara==="Rata"){ data.peserta = [...document.querySelectorAll("#m-peserta .chip.on")].map(e=>e.dataset.n); if(!data.peserta.length) return toast("Pilih peserta.", true); }
   else {
     if(itemsStruk && itemsStruk.some(it=>Number(it.harga)>0 && !(it.untuk||[]).length)) return toast("Masih ada menu yang belum dipilih siapa yang makan.", true);
@@ -81,7 +87,7 @@ async function kirimMakan(){
     if(!data.menu.length) return toast("Isi menu dan harga.", true);
   }
   if(await kirim("transaksi", data, $("m-kirim"))){
-    toast("Tersimpan ✓"); document.querySelectorAll("#m-peserta .chip.on").forEach(e=>e.classList.remove("on")); $("m-tmp").value=""; $("m-tot").value=""; $("m-servis").value=""; $("m-pajak").value=""; $("menu-rows").innerHTML=""; tambahBarisMenu(); tambahBarisMenu();
+    toast("Tersimpan ✓"); document.querySelectorAll("#m-peserta .chip.on").forEach(e=>e.classList.remove("on")); $("m-tmp").value=""; $("m-tot").value=""; mKetik=null; $("m-servis").value=""; $("m-pajak").value=""; $("menu-rows").innerHTML=""; tambahBarisMenu(); tambahBarisMenu();
     tutupStruk(); buka("ringkasan");
   }
 }

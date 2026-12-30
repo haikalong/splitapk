@@ -8,6 +8,7 @@
     </div>
     <label>Tempat / keterangan</label><input id="m-tmp" placeholder="Contoh: Ayam geprek">
     <label>Total di struk (Rp)</label><input id="m-tot" type="number" inputmode="numeric" placeholder="55000">
+    <div class="small mt-6 ket-total" id="m-tot-ket"></div>
     <label>Cara bagi</label>
     <div class="seg"><button id="seg-rata" class="on" onclick="setCara('Rata')">Bagi rata</button><button id="seg-menu" onclick="setCara('Per menu')">Per menu</button></div>
 
@@ -31,10 +32,10 @@
         <button class="btn btn-ghost btn-s" onclick="tambahBarisMenu()">+ Tambah menu</button>
       </div>
       <div class="row2">
-        <div><label>Servis</label><div class="ig"><input id="m-servis" type="number" inputmode="decimal" min="0" step="any" placeholder="Otomatis" oninput="preview()"><select id="m-servis-u" onchange="preview()"><option value="%">%</option><option value="rp">Rp</option></select></div></div>
-        <div><label>Pajak</label><div class="ig"><input id="m-pajak" type="number" inputmode="decimal" min="0" step="any" placeholder="Otomatis" oninput="preview()"><select id="m-pajak-u" onchange="preview()"><option value="%">%</option><option value="rp">Rp</option></select></div></div>
+        <div><label>Servis</label><div class="ig"><input id="m-servis" type="number" inputmode="decimal" min="0" step="any" placeholder="0" oninput="preview()"><select id="m-servis-u" onchange="preview()"><option value="%">%</option><option value="rp">Rp</option></select></div></div>
+        <div><label>Pajak</label><div class="ig"><input id="m-pajak" type="number" inputmode="decimal" min="0" step="any" placeholder="0" oninput="preview()"><select id="m-pajak-u" onchange="preview()"><option value="%">%</option><option value="rp">Rp</option></select></div></div>
       </div>
-      <div class="small mt-6">Isi dalam persen (%) atau nominal (Rp). Kosongkan keduanya untuk dihitung otomatis dari total struk; kalau diisi, total struk dihitung dari harga menu + servis + pajak.</div>
+      <div class="small mt-6">Isi dalam persen (%) atau nominal (Rp). Kosongkan kalau harga menu sudah termasuk pajak.</div>
     </div>
 
     <div class="preview" id="m-prev"></div>

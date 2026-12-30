@@ -104,7 +104,7 @@ async function kirim(aksi, data, tombol){
       FB.setDoc(refProfil(nama), {nama, rekening:d.rekening, oleh:saya, waktu:now}).catch(gagal);
     } else if(aksi==="hapusAnggota"){
       FB.deleteDoc(refProfil(d.nama)).catch(gagal);   // nomor rekening ikut terhapus
-      FB.updateDoc(ref, {anggota:D.anggota.filter(a=>a!==d.nama), diubah:FB.serverTimestamp()}).catch(gagal);
+      FB.updateDoc(ref, {anggota:FB.arrayRemove(d.nama), diubah:FB.serverTimestamp()}).catch(gagal);
     } else if(aksi==="hapusTransaksi"){
       const t = D.transaksi.find(x=>x.id===d.id && x.baris===d.baris);
       FB.addDoc(FB.collection(db, "grup", GID, "log"), {jenis:"Makan bersama", isi:`${t.tempat} · ${rp(t.total)} · dibayar ${t.pembayar} · ${fmtTgl(t.tanggal)}`, oleh:saya, waktu:now}).catch(gagal);

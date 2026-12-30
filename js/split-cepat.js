@@ -1,6 +1,6 @@
 /* ---------- Split cepat (tidak tersimpan ke Sheet), bisa beberapa struk ---------- */
 const Q_KEY = "bayarPatungan.splitCepat";
-const strukBaru = (nama)=>({ket:"", total:0, pembayar: nama[0]||"", cara:"Rata", peserta:[...nama], items:[]});
+const strukBaru = (nama)=>({ket:"", total:0, ketik:null, pembayar: nama[0]||"", cara:"Rata", peserta:[...nama], items:[]});
 let Q = {nama:[], struk:[strukBaru([])], aktif:0}, qFoto = null;
 try{
   const sv = JSON.parse(localStorage.getItem(Q_KEY)||"null");
@@ -18,7 +18,7 @@ function qTambahNama(){
   v.split(",").map(x=>x.trim()).filter(Boolean).forEach(n=>{
     if(Q.nama.some(a=>a.toLowerCase()===n.toLowerCase())) return toast(`${n} sudah ada.`, true);
     Q.nama.push(n);
-    Q.struk.forEach(st=>{ if(!st.peserta.includes(n)) st.peserta.push(n); if(!st.pembayar) st.pembayar = n; });
+    Q.struk.forEach(st=>{ if(!st.peserta.includes(n)) st.peserta.push(n); if(!st.pembayar && Q.nama.length===1) st.pembayar = n; });
   });
   $("q-namabaru").value=""; qRender();
 }
@@ -26,12 +26,14 @@ function qHapusNama(i){
   const n = Q.nama[i];
   if(!confirm(`Hapus ${n} dari semua struk?`)) return;
   Q.nama.splice(i,1);
+  const kosong = Q.struk.filter(st=>st.pembayar===n).length;
   Q.struk.forEach(st=>{
     st.peserta = st.peserta.filter(x=>x!==n);
     st.items.forEach(it=>it.untuk = it.untuk.filter(x=>x!==n));
-    if(st.pembayar===n) st.pembayar = Q.nama[0]||"";
+    if(st.pembayar===n) st.pembayar = "";   // harus dipilih ulang, jangan diam-diam pindah ke orang lain
   });
   qRender();
+  if(kosong && Q.nama.length) toast(`${n} tadinya pembayar ${kosong>1 ? kosong+" struk" : "struk"}. Pilih lagi siapa yang membayar.`, true);
 }
 function qTambahStruk(){ Q.struk.push(strukBaru(Q.nama)); Q.aktif = Q.struk.length-1; qResetFoto(); qRender(); $("q-ket").focus(); }
 function qPilihStruk(i){ Q.aktif = i; qResetFoto(); qRender(); }
@@ -43,7 +45,7 @@ function qHapusStruk(){
   Q.aktif = Math.max(0, Q.aktif-1); qResetFoto(); qRender();
 }
 function qResetFoto(){ qFoto=null; const p=$("q-prev"); if(p) p.style.display="none"; if($("q-cat")) $("q-cat").value=""; if($("q-file")) $("q-file").value=""; status("q-status",""); }
-function qCara(c){ S().cara=c; qRender(); }
+function qCara(c){ const st = S(); st.cara = c; if(c==="Rata" && st.ketik>0) st.total = st.ketik; qRender(); }
 function qTogglePeserta(x){ const n=Q.nama[x], p=S().peserta, k=p.indexOf(n); if(k>=0) p.splice(k,1); else p.push(n); qRender(); }
 function qToggleUntuk(i,x){ const n=Q.nama[x], u=S().items[i].untuk, k=u.indexOf(n); if(k>=0) u.splice(k,1); else u.push(n); qRender(); }
 function qSemua(i){ const it=S().items[i]; it.untuk = Q.nama.every(n=>it.untuk.includes(n)) ? [] : [...Q.nama]; qRender(); }
@@ -56,9 +58,7 @@ function qRender(){
   const st = S();
   $("q-nama").innerHTML = Q.nama.length ? Q.nama.map((n,i)=>`<span class="chip on" onclick="qHapusNama(${i})">${esc(n)}<span class="rm">×</span></span>`).join("") : `<span class="small">Belum ada nama. Tambahkan di bawah.</span>`;
   qTabs();
-  if(st.cara!=="Rata") qBiayaStruk(st);
-  const qAuto = st.cara!=="Rata" && (persen(st.servis)!==null || persen(st.pajak)!==null);
-  $("q-ket").value = st.ket; $("q-tot").value = st.total || ""; $("q-tot").readOnly = qAuto; $("q-tot").classList.toggle("auto", qAuto);
+  $("q-ket").value = st.ket; $("q-tot").value = st.total || "";
   $("q-servis").value = st.servis ?? ""; $("q-pajak").value = st.pajak ?? "";
   $("q-servis-u").value = st.servisUnit==="rp" ? "rp" : "%"; $("q-pajak-u").value = st.pajakUnit==="rp" ? "rp" : "%";
   $("q-byr").innerHTML = `<option value="">(belum dipilih)</option>` + Q.nama.map(n=>`<option ${n===st.pembayar?"selected":""}>${esc(n)}</option>`).join("");
@@ -82,16 +82,18 @@ function qRender(){
 // Bagian tiap orang untuk satu struk
 function qBiayaStruk(st){
   const sub = st.items.reduce((a,it)=>a+(Number(it.harga)||0),0);
-  if(st.cara!=="Rata" && (persen(st.servis)!==null || persen(st.pajak)!==null)){
-    const b = hitungBiaya(sub, 0, opsiStruk(st)); st.total = b.total; return {sub, b};
-  }
-  return {sub, b: hitungBiaya(sub, st.total||0)};
+  // Data versi lama belum punya "ketik": total yang berbeda dari jumlah menu berarti diketik sendiri
+  if(st.ketik===undefined) st.ketik = persen(st.servis)===null && persen(st.pajak)===null && st.total>0 && Math.round(sub)!==st.total ? st.total : null;
+  const t = totalPerMenu(sub, st.ketik, opsiStruk(st));
+  st.total = t.total; return {sub, b:t.b, t};
 }
+function qIsiTotal(v){ const st = S(); st.total = Number(v)||0; st.ketik = st.total || null; qHitung(); }
+function qPakaiMenu(){ S().ketik = null; qHitung(); }
 function qBagianStruk(st){
   if(st.cara!=="Rata") qBiayaStruk(st);
   const by = {}; Q.nama.forEach(n=>by[n]=0);
   let warn = "", info = "";
-  if(!(st.total>0)) warn = "Isi total struk.";
+  if(!(st.total>0)) warn = st.cara==="Rata" ? "Isi total struk." : "Isi menu dan harganya.";
   if(st.cara==="Rata"){
     const p = st.peserta.filter(n=>Q.nama.includes(n));
     if(!p.length) warn = warn || "Pilih siapa yang ikut.";
@@ -136,8 +138,8 @@ function qTotal(){
 function qHitung(){
   const st = S(), {by, warn, info} = qBagianStruk(st);
   qSimpan();
-  if(st.cara!=="Rata" && (persen(st.servis)!==null || persen(st.pajak)!==null)){ $("q-tot").value = st.total || ""; $("q-tot").readOnly = true; $("q-tot").classList.add("auto"); qTabs(); }
-  else { $("q-tot").readOnly = false; $("q-tot").classList.remove("auto"); }
+  const {sub, t} = st.cara==="Rata" ? {sub:0, t:{}} : qBiayaStruk(st);
+  tampilTotal("q-tot", st.cara!=="Rata", sub, t, "qPakaiMenu()"); qTabs();
   const isi = Q.nama.filter(n=>by[n]>0);
   let h = "";
   if(warn) h += `<div class="small peringatan">${esc(warn)}</div>`;
@@ -167,9 +169,10 @@ async function qBagikan(){
   const t = qTeks();
   rcSimpan(true);
   try{
+    if(isAplikasi()) return await window.Capacitor.Plugins.Share.share({title:"Hasil split bill", text:t, dialogTitle:"Bagikan hasil split bill"});
     if(navigator.share){ await navigator.share({text:t}); return; }
     await navigator.clipboard.writeText(t); toast("Hasil disalin ✓ Tinggal tempel.");
-  }catch(e){ if(e && e.name!=="AbortError"){ try{ await navigator.clipboard.writeText(t); toast("Hasil disalin ✓"); }catch(x){ toast("Tidak bisa membagikan dari browser ini.", true); } } }
+  }catch(e){ if(e && e.name!=="AbortError" && !/cancel/i.test(e.message||"")){ try{ await navigator.clipboard.writeText(t); toast("Hasil disalin ✓"); }catch(x){ toast("Tidak bisa membagikan dari browser ini.", true); } } }
 }
 function qBaru(){
   const ada = Q.nama.length || Q.struk.some(s=>s.total||s.items.length);

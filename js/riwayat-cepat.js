@@ -54,8 +54,12 @@ function rcLihat(id){
 }
 function rcLanjut(id){
   const x = rcBaca().find(y=>y.id===id); if(!x) return;
+  const isian = q => JSON.stringify([q.nama, q.struk]);
+  if(x.id===Q.id && Q.nama.length && isian(Q)!==isian(x.q)){   // split yang sama sedang diubah: jangan ditimpa versi lama
+    qRender(); buka("cepat"); return toast("Split ini masih terbuka. Perubahan terakhir Anda tetap ada.");
+  }
   if(x.id!==Q.id && (Q.nama.length || Q.struk.some(s=>s.total||s.items.length))){
-    if(rcLengkap()) rcSimpan(true);
+    if(rcLengkap()){ if(!rcSimpan(true)) return; }
     else if(!confirm("Split yang sedang dikerjakan belum lengkap dan akan diganti. Lanjutkan?")) return;
   }
   Q = {id:x.id, tgl:x.tgl, nama:JSON.parse(JSON.stringify(x.q.nama)), struk:JSON.parse(JSON.stringify(x.q.struk)), aktif:0};

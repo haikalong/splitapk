@@ -14,6 +14,25 @@ function hitungBiaya(sub, total, o){
   }
   return {manual:false, sub, total:total, lain: total - sub};
 }
+// Total struk pada cara "Per menu". ketik = total yang diketik sendiri dari struk (null kalau tidak ada).
+// Urutan: servis/pajak diisi → menu + servis + pajak; total diketik → pakai itu; selain itu → jumlah harga menu.
+function totalPerMenu(sub, ketik, o){
+  if(persen(o.servis)!==null || persen(o.pajak)!==null){ const b = hitungBiaya(sub, 0, o); return {total:b.total, b, kunci:true, otomatis:true}; }
+  const otomatis = !(ketik>0), total = otomatis ? Math.round(sub) : ketik;
+  return {total, b:hitungBiaya(sub, total), kunci:false, otomatis};
+}
+// Isi kolom total dan keterangannya. Kolom yang sedang diketik tidak ditimpa.
+function tampilTotal(id, perMenu, sub, t, pakaiMenu){
+  const el = $(id), ket = $(id+"-ket"), otomatis = perMenu && t.otomatis;
+  el.readOnly = perMenu && t.kunci; el.classList.toggle("auto", otomatis);
+  if(perMenu && document.activeElement!==el) el.value = t.total || "";
+  let h = "";
+  if(perMenu && t.kunci) h = "Otomatis: harga menu + servis + pajak.";
+  else if(otomatis) h = "Otomatis dari jumlah harga menu. Kalau total di struk berbeda, ketik di sini.";
+  else if(perMenu && sub>0 && Math.round(sub)!==t.total)
+    h = `Jumlah menu ${rp(sub)}. Selisih ${rp(Math.abs(t.total-sub))} dihitung sebagai ${t.total>sub ? "pajak & servis" : "diskon"}. <button type="button" class="link" onclick="${pakaiMenu}">Pakai jumlah menu</button>`;
+  ket.innerHTML = h;
+}
 const labelBiaya = (nama, v, u) => u==="rp" ? nama : `${nama} ${fmtPersen(v)}`;
 // Baris rincian untuk kartu hasil (di bawah TOTAL)
 function rincianBiaya(sub, b){

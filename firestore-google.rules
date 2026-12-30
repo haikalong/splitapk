@@ -26,7 +26,10 @@ service cloud.firestore {
               || request.resource.data.uids == resource.data.uids.removeAll([request.auth.uid]))
           && (request.resource.data.get('pembuat', null) == resource.data.get('pembuat', null)
               || (resource.data.pembuat == request.auth.uid
-                  && request.resource.data.pembuat in request.resource.data.uids)))
+                  && request.resource.data.pembuat in request.resource.data.uids)
+              // pembuat lama sudah keluar: anggota boleh mengambil alih
+              || (request.resource.data.pembuat == request.auth.uid
+                  && !(resource.data.get('pembuat', null) in resource.data.uids))))
         ||
         // akun Google bergabung lewat kode (hanya menambahkan dirinya)
         (google() && !(request.auth.uid in resource.data.uids)

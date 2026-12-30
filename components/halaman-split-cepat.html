@@ -17,9 +17,10 @@
       <label>Tempat / keterangan</label>
       <input id="q-ket" placeholder="Contoh: Makan siang di Warung A" oninput="S().ket=this.value;qTabs();qHitung()">
       <div class="row2">
-        <div><label>Total struk (Rp)</label><input id="q-tot" type="number" inputmode="numeric" placeholder="0" oninput="S().total=Number(this.value)||0;qTabs();qHitung()"></div>
+        <div><label>Total struk (Rp)</label><input id="q-tot" type="number" inputmode="numeric" placeholder="0" oninput="qIsiTotal(this.value)" onblur="qHitung()"></div>
         <div><label>Dibayar oleh</label><select id="q-byr" onchange="S().pembayar=this.value;qTabs();qHitung()"></select></div>
       </div>
+      <div class="small mt-6 ket-total" id="q-tot-ket"></div>
       <label>Cara bagi</label>
       <div class="seg"><button id="q-seg-rata" onclick="qCara('Rata')">Bagi rata</button><button id="q-seg-menu" onclick="qCara('Per menu')">Per menu</button></div>
       <div id="q-box-rata">
@@ -31,10 +32,10 @@
         <div id="q-items"></div>
         <button class="btn btn-ghost btn-s" onclick="S().items.push({menu:'',harga:0,untuk:[]});qRender()">+ Tambah menu</button>
         <div class="row2">
-          <div><label>Servis</label><div class="ig"><input id="q-servis" type="number" inputmode="decimal" min="0" step="any" placeholder="Otomatis" oninput="S().servis=this.value;qHitung()"><select id="q-servis-u" onchange="S().servisUnit=this.value;qHitung()"><option value="%">%</option><option value="rp">Rp</option></select></div></div>
-          <div><label>Pajak</label><div class="ig"><input id="q-pajak" type="number" inputmode="decimal" min="0" step="any" placeholder="Otomatis" oninput="S().pajak=this.value;qHitung()"><select id="q-pajak-u" onchange="S().pajakUnit=this.value;qHitung()"><option value="%">%</option><option value="rp">Rp</option></select></div></div>
+          <div><label>Servis</label><div class="ig"><input id="q-servis" type="number" inputmode="decimal" min="0" step="any" placeholder="0" oninput="S().servis=this.value;qHitung()"><select id="q-servis-u" onchange="S().servisUnit=this.value;qHitung()"><option value="%">%</option><option value="rp">Rp</option></select></div></div>
+          <div><label>Pajak</label><div class="ig"><input id="q-pajak" type="number" inputmode="decimal" min="0" step="any" placeholder="0" oninput="S().pajak=this.value;qHitung()"><select id="q-pajak-u" onchange="S().pajakUnit=this.value;qHitung()"><option value="%">%</option><option value="rp">Rp</option></select></div></div>
         </div>
-        <div class="small mt-6">Isi dalam persen (%) atau nominal (Rp). Kosongkan untuk dihitung otomatis dari total struk.</div>
+        <div class="small mt-6">Isi dalam persen (%) atau nominal (Rp). Kosongkan kalau harga menu sudah termasuk pajak.</div>
       </div>
       <div class="hasil mt-12" id="q-hasil-struk"></div>
     </div>

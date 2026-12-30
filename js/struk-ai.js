@@ -23,7 +23,7 @@ async function bacaStruk(){
   if(st.terbaca === false || !(st.items||[]).length){ return status("s-status","err","Struk tidak terbaca" + (st.catatan_ai ? ": " + st.catatan_ai : ". Coba foto lebih jelas.")); }
   status("s-status","ok",`Terbaca ${st.items.length} menu ✓ Cek di bawah dan pilih siapa yang makan.`);
   if(st.tempat) $("m-tmp").value = st.tempat;
-  if(st.total > 0) $("m-tot").value = st.total;
+  if(st.total > 0) { $("m-tot").value = st.total; mKetik = st.total; }
   if(/^\d{4}-\d{2}-\d{2}$/.test(st.tanggal||"") && st.tanggal <= hariIni()) $("m-tgl").value = st.tanggal;
   itemsStruk = st.items.map(it=>({menu: it.qty>1 ? `${it.menu} x${it.qty}` : it.menu, harga: it.harga, untuk: it.untuk||[]}));
   setCara("Per menu"); $("struk-box").style.display="block"; $("manual-box").style.display="none";
