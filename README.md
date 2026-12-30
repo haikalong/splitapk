@@ -2,11 +2,13 @@
 
 Aplikasi Android untuk mencatat patungan makan atau jalan bareng: utang per pasangan (dua arah saling dikurangi), catat bagi rata atau per menu, pelunasan, riwayat, dan Split cepat dengan hasil berupa gambar.
 
+**V.0.3:** rekening bank/e-wallet anggota dengan tombol Salin, halaman Peringkat pembayar, riwayat Split cepat, tampilan sampai tepi layar, dan sisa pembulatan di bawah Rp1 dianggap lunas.
+
 **V.0.2:** Split cepat bisa dipakai tanpa akun dan hanya tersimpan di HP; kalau belum punya grup, Split cepat tampil sendiri tanpa menu lain. Grup patungan memakai ID anonim per HP (tanpa daftar akun) dan datanya tersimpan di Cloud Firestore (wilayah Jakarta), dengan aturan keamanan di `firestore.rules`.
 
 **Login Google (siap, belum dinyalakan):** kodenya ada di `js/akun.js` dengan saklar `LOGIN_GOOGLE = false`. Untuk menyalakannya: aktifkan provider Google di Firebase, izinkan domain `haikalong.github.io`, daftarkan aplikasi Android `com.haikalong.bayarpatungan` dengan SHA-1 kunci upload (dan kunci Play setelah upload pertama), isi `GOOGLE_WEB_CLIENT_ID`, publikasikan `firestore-google.rules`, lalu ubah saklar ke `true`. Pengguna lama (ID anonim) otomatis tersambung ke akun Google saat pertama kali masuk.
 
-Rilis bertag dibuat lewat Actions → Bangun aplikasi Android → Run workflow → isi `rilis` (misalnya `V.0.2`).
+Rilis bertag dibuat lewat Actions → Bangun aplikasi Android → Run workflow → isi `rilis` (misalnya `V.0.4`).
 
 **Versi 1** (semua data hanya di HP pengguna) diarsipkan di branch `versi-1`.
 
