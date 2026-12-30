@@ -40,6 +40,15 @@ function lokal(aksi, d){
     if(D.anggota.some(a=>a.toLowerCase()===nama.toLowerCase())) throw new Error("Nama sudah ada.");
     D.anggota.push(nama);
   }
+  else if(aksi==="profil"){
+    wajibNama(d.nama);
+    if((d.rekening||[]).length>2) throw new Error("Maksimal 2 rekening/e-wallet.");
+    for(const x of d.rekening||[]){
+      if(!x.jenis || x.jenis.length>30) throw new Error("Nama bank/e-wallet wajib diisi (maksimal 30 huruf).");
+      if(!/^\+?[0-9][0-9 .\-]{4,29}$/.test(x.nomor)) throw new Error("Nomor hanya boleh angka (5 sampai 30 digit).");
+      if(String(x.atasNama||"").length>60) throw new Error("Nama pemilik terlalu panjang.");
+    }
+  }
   else if(aksi==="hapusAnggota"){
     const n = d.nama;
     const dipakai = D.transaksi.some(t=>t.pembayar===n || String(t.peserta).split(",").map(x=>x.trim()).includes(n))
@@ -60,6 +69,8 @@ function lokal(aksi, d){
   }
   else throw new Error("Aksi tidak dikenal.");
 }
+// Satu dokumen rekening per nama. Awalan dan encodeURIComponent membuat nama apa pun sah sebagai ID dokumen.
+const refProfil = nama => FB.doc(db, "grup", GID, "profil", "n_" + encodeURIComponent(nama));
 // Simpan ke Firestore. Pemeriksaan isian memakai aturan yang sama dengan versi 1 (fungsi lokal) pada salinan data.
 // Penulisan tidak ditunggu sampai server membalas: tampilan langsung berubah dari salinan di HP, lalu tersinkron.
 async function kirim(aksi, data, tombol){
@@ -86,7 +97,13 @@ async function kirim(aksi, data, tombol){
       FB.addDoc(FB.collection(db, "grup", GID, "transfer"), {tanggal:d.tanggal||hariIni(), dari:d.dari, ke:d.ke, jumlah:Number(d.jumlah), catatan:String(d.catatan||""), oleh:saya, waktu:now, dibuat:FB.serverTimestamp()}).catch(gagal);
     } else if(aksi==="anggota"){
       FB.updateDoc(ref, {anggota:FB.arrayUnion(String(d.nama).trim()), diubah:FB.serverTimestamp()}).catch(gagal);
+    } else if(aksi==="profil"){
+      const nama = String(d.nama).trim();
+      const ringkas = l => l.length ? l.map(x=>`${x.jenis} ${x.nomor}${x.atasNama?" a.n. "+x.atasNama:""}`).join(" ; ") : "(kosong)";
+      FB.addDoc(FB.collection(db, "grup", GID, "log"), {jenis:"Rekening", isi:`${nama}: ${ringkas(profilDari(nama).rekening)} → ${ringkas(d.rekening)}`, oleh:saya, waktu:now}).catch(gagal);
+      FB.setDoc(refProfil(nama), {nama, rekening:d.rekening, oleh:saya, waktu:now}).catch(gagal);
     } else if(aksi==="hapusAnggota"){
+      FB.deleteDoc(refProfil(d.nama)).catch(gagal);   // nomor rekening ikut terhapus
       FB.updateDoc(ref, {anggota:D.anggota.filter(a=>a!==d.nama), diubah:FB.serverTimestamp()}).catch(gagal);
     } else if(aksi==="hapusTransaksi"){
       const t = D.transaksi.find(x=>x.id===d.id && x.baris===d.baris);
@@ -102,7 +119,9 @@ async function kirim(aksi, data, tombol){
 }
 async function hapusAnggota(n){
   if(!confirm(`Hapus ${n} dari daftar anggota?`)) return;
-  if(await kirim("hapusAnggota", {nama:n})) toast("Anggota dihapus ✓");
+  const ok = await kirim("hapusAnggota", {nama:n});
+  if(ok) toast("Anggota dihapus ✓");
+  return ok;
 }
 
 

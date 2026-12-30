@@ -10,6 +10,8 @@ Rilis bertag dibuat lewat Actions → Bangun aplikasi Android → Run workflow �
 
 **Versi 1** (semua data hanya di HP pengguna) diarsipkan di branch `versi-1`.
 
+**Rekening dan peringkat:** ketuk nama di bagian Anggota untuk mengisi sampai 2 rekening bank atau e-wallet (tersimpan di `grup/{gid}/profil`, perubahan tercatat di riwayat). Rekening penerima tampil di halaman Pelunasan beserta tombol Salin. Halaman Peringkat dibuka dari Ringkasan.
+
 ## Isi repo
 
 - `index.html`: kerangka halaman. Isinya hanya tempat komponen (`data-komponen`) dan `js/pemuat.js`.

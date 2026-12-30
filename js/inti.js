@@ -8,8 +8,8 @@ const FIREBASE = {
   appId: "1:658001409320:web:e5e97c6400312ee6138c1d"
 };
 const GRUP_KEY = "bayarPatungan.grup";      // daftar grup yang pernah dibuka di HP ini
-const KOSONG = ()=>({anggota:[], transaksi:[], menu:[], transfer:[], log:[]});
-let bawaanGid = null, FB = null, db = null, uid = null, GID = null, G = null, lepas = [], mentah = {transaksi:[], transfer:[], log:[]};
+const KOSONG = ()=>({anggota:[], transaksi:[], menu:[], transfer:[], log:[], profil:{}});
+let bawaanGid = null, FB = null, db = null, uid = null, GID = null, G = null, lepas = [], mentah = {transaksi:[], transfer:[], log:[], profil:[]};
 function bacaGrupLokal(){ try{ const g = JSON.parse(localStorage.getItem(GRUP_KEY)||"null"); if(g && Array.isArray(g.daftar)) return g; }catch(e){} return {aktif:null, daftar:[]}; }
 function simpanGrupLokal(g){ try{ localStorage.setItem(GRUP_KEY, JSON.stringify(g)); }catch(e){} }
 const grupSaya = ()=> bacaGrupLokal().daftar.find(x=>x.gid===GID) || {};

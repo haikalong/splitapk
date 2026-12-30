@@ -29,7 +29,8 @@ function render(){
       ${!x.o&&!x.i?`<div class="bar z bar-min">Beres</div>`:""}
     </div></div>`).join("");
 
-  $("anggota").innerHTML = D.anggota.length ? D.anggota.map(n=>`<span class="chip" onclick="hapusAnggota(${jsArg(n)})">${esc(n)}<span class="rm">×</span></span>`).join("") : `<span class="small">Belum ada anggota.</span>`;
+  // Ketuk nama untuk melihat atau mengisi rekening; 💳 berarti rekening sudah diisi
+  $("anggota").innerHTML = D.anggota.length ? D.anggota.map(n=>`<span class="chip" onclick="bukaProfil(${jsArg(n)})">${profilDari(n).rekening.length?"💳 ":""}${esc(n)}</span>`).join("") : `<span class="small">Belum ada anggota.</span>`;
   $("sambutan").style.display = G && D.anggota.length<2 ? "block" : "none";
   $("g-kode").textContent = G ? (G.kode||"-") : "-"; $("g-nama2").textContent = G ? `"${G.nama}"` : "";
 
@@ -48,6 +49,7 @@ function render(){
   renderRiwayat();
   if(itemsStruk) renderStruk();
   preview(); saranJumlah();
+  renderPintasanPeringkat(); renderPeringkat(); tampilProfilJikaLihat();
 }
 
 let modeRw = "makan", orangRw = "Semua";
@@ -61,7 +63,7 @@ function pilihOrang(n){ orangRw = n; renderRiwayat(); }
 function renderLog(){
   const L = D.log||[];
   $("log-box").style.display = L.length ? "block" : "none";
-  $("log-hapus").innerHTML = L.map(x=>`<div class="hist"><div class="top"><span><span class="tag k">DIHAPUS</span>${esc(x.jenis)}</span><span class="small">${esc(x.oleh||"-")}</span></div><div class="meta">${new Date(x.waktu||0).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})} · ${esc(x.isi)}</div></div>`).join("");
+  $("log-hapus").innerHTML = L.map(x=>`<div class="hist"><div class="top"><span><span class="tag ${x.jenis==="Rekening"?"s":"k"}">${x.jenis==="Rekening"?"DIUBAH":"DIHAPUS"}</span>${esc(x.jenis)}</span><span class="small">${esc(x.oleh||"-")}</span></div><div class="meta">${new Date(x.waktu||0).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})} · ${esc(x.isi)}</div></div>`).join("");
 }
 function renderRiwayat(){
   renderLog();

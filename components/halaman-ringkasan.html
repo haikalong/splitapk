@@ -16,6 +16,8 @@
     </div>
   </div>
 
+  <button class="pr-pintasan" id="pr-pintasan" onclick="buka('peringkat');renderPeringkat()"></button>
+
   <section>
     <h2><span class="dot dot-merah"></span>Siapa berutang ke siapa</h2>
     <div id="utang"><div class="loading">Memuat…</div></div>
@@ -30,9 +32,9 @@
 
   <section>
     <h2><span class="dot dot-hijau"></span>Anggota</h2>
-    <div class="chips" id="anggota"></div>
+    <p class="small rapat">Ketuk nama untuk melihat atau mengisi rekening bank/e-wallet. 💳 berarti rekening sudah diisi.</p>
+    <div class="chips mt-8" id="anggota"></div>
     <div class="addm"><input id="namaBaru" placeholder="Nama teman baru" onkeydown="if(event.key==='Enter')tambahAnggota()"><button class="btn btn-teal" onclick="tambahAnggota()">Tambah</button></div>
-    <p class="small rapat mt-8">Ketuk nama untuk menghapus. Nama yang sudah dipakai di catatan tidak bisa dihapus.</p>
   </section>
 
   <section>

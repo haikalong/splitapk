@@ -99,7 +99,7 @@ async function hapusGrup(){
 }
 // Hapus seluruh isi grup, kode undangan, lalu dokumen grupnya (hanya pembuat grup)
 async function hapusIsiGrup(gid, kode){
-  for(const k of ["transaksi","transfer","log"]){
+  for(const k of ["transaksi","transfer","log","profil"]){
     const snap = await FB.getDocs(FB.collection(db,"grup",gid,k));
     for(let i=0;i<snap.docs.length;i+=400){ const b = FB.writeBatch(db); snap.docs.slice(i,i+400).forEach(d=>b.delete(d.ref)); await b.commit(); }
   }

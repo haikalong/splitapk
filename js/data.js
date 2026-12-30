@@ -19,7 +19,7 @@ function bukaAktif(){
 }
 function lepasSemua(){ lepas.forEach(f=>{ try{ f(); }catch(e){} }); lepas = []; }
 function langganan(gid){
-  lepasSemua(); GID = gid; aturMode(); G = null; mentah = {transaksi:[], transfer:[], log:[]}; D = KOSONG();
+  lepasSemua(); GID = gid; aturMode(); G = null; mentah = {transaksi:[], transfer:[], log:[], profil:[]}; D = KOSONG();
   const info = grupSaya();
   $("grup-nama").textContent = info.nama || "Grup"; $("sub").textContent = "Memuat data grup…"; render();
   const ref = FB.doc(db, "grup", gid);
@@ -38,7 +38,7 @@ function langganan(gid){
     olah();
     if(!grupSaya().saya) tanyaSaya();
   }, gagal));
-  for(const k of ["transaksi","transfer","log"]){
+  for(const k of ["transaksi","transfer","log","profil"]){
     lepas.push(FB.onSnapshot(FB.collection(db, "grup", gid, k), {includeMetadataChanges:true}, snap=>{
       if(GID!==gid) return;
       mentah[k] = snap.docs.map(d=>({doc:d.id, ...d.data()}));
@@ -47,12 +47,14 @@ function langganan(gid){
     }, gagal));
   }
 }
+const waktuLokal = ms => { const d = new Date(ms); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16).replace("T"," "); };
 // Ubah data mentah Firestore ke bentuk yang dipakai tampilan (sama seperti versi 1)
 function olah(){
   if(!G) return;
   const urut = (a,b)=>(a.waktu||0)-(b.waktu||0) || String(a.doc).localeCompare(String(b.doc));
   const tx = [...mentah.transaksi].sort(urut), menu = [];
-  D = {anggota:[...(G.anggota||[])], transaksi:[], menu, transfer:[], log:[...mentah.log].sort((a,b)=>(b.waktu||0)-(a.waktu||0))};
+  D = {anggota:[...(G.anggota||[])], transaksi:[], menu, transfer:[], log:[...mentah.log].sort((a,b)=>(b.waktu||0)-(a.waktu||0)), profil:{}};
+  for(const p of mentah.profil) if(p.nama) D.profil[p.nama] = {rekening:p.rekening||[], diubah:p.waktu ? waktuLokal(p.waktu) : ""};
   tx.forEach((t,i)=>{
     const id = "T" + String(i+1).padStart(3,"0");
     D.transaksi.push({baris:i+1, id, doc:t.doc, tanggal:t.tanggal, tempat:t.tempat, pembayar:t.pembayar, total:Number(t.total)||0, cara:t.cara, peserta:t.peserta||"",
